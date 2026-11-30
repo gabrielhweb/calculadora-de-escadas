@@ -6,7 +6,7 @@ import { generateContractPDF } from '../utils/contractGenerator';
 import { generateUnifiedTechnicalPDF } from '../utils/technicalPdfGenerator';
 import { generateGuardrailsOnlyPDF } from '../utils/productionPdfGenerator';
 import { generatePaymentReceiptPDF } from '../utils/paymentReceiptGenerator';
-import { parseContractData, getProp, extractNum } from '../utils/freightDimensions';
+import { parseContractData, getProp, extractNum, estimateLaserCutCost, calcLandingsWeightKg, STEEL_PRICE_PER_KG } from '../utils/freightDimensions';
 import { resolveClientInfo, normalizeName } from '../utils/clientInfo';
 import { resolveFreightInfo, buildFreightQuoteText, getInvoiceValue, copyTextToClipboard, MISSING_INFO } from '../utils/freightQuoteText';
 import { collection, query, where, onSnapshot, doc, updateDoc, deleteDoc, getDocs, addDoc, setDoc } from 'firebase/firestore';
@@ -872,6 +872,28 @@ export const ContractsList: React.FC = () => {
                                         <span className="text-xs px-2 py-0.5 rounded-full font-bold bg-orange-100 text-orange-700 dark:bg-orange-900/40 dark:text-orange-300 border border-orange-200 dark:border-orange-700"><Icon name="truck" /> A Entregar</span>
                                     )}
                                 </div>
+
+                                {status === 'falta_assinar' && (() => {
+                                    // Custo do corte a laser (mesma conta do Controle de Contratos), pra conferir com o orçamento do Jefferson antes de mandar pra produção
+                                    const d = parseContractData(contract.contractData, contract);
+                                    const stair = estimateLaserCutCost({
+                                        steps: extractNum(getProp(d, 'structureSteps') || getProp(d, 'steps')),
+                                        treadDepthCm: extractNum(getProp(d, 'treadDepth')),
+                                        stepHeightCm: extractNum(getProp(d, 'stepHeight')),
+                                        widthCm: extractNum(getProp(d, 'stairWidth')),
+                                        treadMaterial: getProp(d, 'treadMaterial'),
+                                    });
+                                    const landing = calcLandingsWeightKg(getProp(d, 'landings')) * STEEL_PRICE_PER_KG;
+                                    if (!stair && !landing) return null;
+                                    return (
+                                        <div className="text-xs mb-2 px-2 py-1.5 rounded bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200" title="Estimativa do corte a laser (chapa × R$ 14,24/kg). Confira com o orçamento do Jefferson antes de mandar pra produção.">
+                                            <div className="font-bold uppercase text-[10px] text-gray-500 dark:text-gray-400">Corte a laser (Jefferson)</div>
+                                            {stair > 0 && <div className="flex justify-between"><span>Escada</span><span className="font-bold">{formatCurrencyBRL(stair)}</span></div>}
+                                            {landing > 0 && <div className="flex justify-between"><span>Patamar</span><span className="font-bold">{formatCurrencyBRL(landing)}</span></div>}
+                                            {stair > 0 && landing > 0 && <div className="flex justify-between border-t border-gray-300 dark:border-gray-600 mt-0.5 pt-0.5"><span>Total</span><span className="font-bold">{formatCurrencyBRL(stair + landing)}</span></div>}
+                                        </div>
+                                    );
+                                })()}
 
                                 {status === 'producao' && (
                                     <div className="flex gap-2 mb-3">

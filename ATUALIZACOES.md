@@ -4,6 +4,11 @@ Registro do que cada máquina (empresa / casa) mudou no projeto. Ler antes de co
 
 # Diário
 
+### 2026-11-30 — [casa] — Meus Contratos: custo do corte a laser no "Falta Assinar" — publicado
+- Áudio da Sofia: quer ver o valor do aço (escada e patamar) já no Falta Assinar, pra conferir com o orçamento do Jefferson antes de mandar pra produção (se mandar antes, cai na Tabela de Entregas sem estar confirmado).
+- `ContractsList.tsx`: card do **Falta Assinar** mostra "Corte a laser (Jefferson)": Escada (`estimateLaserCutCost`), Patamar (`calcLandingsWeightKg` × R$ 14,24/kg) e Total — mesma conta do custo no Controle de Contratos. Só aparece se tiver medidas.
+- Testado: conta com os dados do Maylon (vite-node + asserts: escada R$ 1.073,03, patamar R$ 358,42); `tsc` ok. Tela não vista (precisa de login). Publicado com o "pode subir". Pendente: Sofia comparar com o orçamento do Jefferson; conta do patamar ainda não calibrada com nota real (ver shortcut em `estimateLaserCutCost`). Acompanhar: não reconferido nesta entrada.
+
 ### 2026-11-30 — [casa] — Ficha de produção: fixação frontal com furos nos dois lados — publicado
 - Sofia: contrato de avanço frontal + fixação frontal sai com o desenho errado na ficha de produção. Ela só tinha os desenhos com furos na viga esquerda ou direita, e frontal caía em "FUROS LADO ESQUERDO". Usuário confirmou: na escada de avanço frontal os furos vão **nas duas vigas**.
 - `productionPdfGenerator.ts` (`drawProductionPage`): com `wallFixation === 'frontal'` o título vira "FUROS NOS DOIS LADOS" (ou "(VAZADO)") e, sobre o desenho "esquerda" (liso ou vazado), desenha os 2 furos também na 2ª viga (291 px à direita, medido nas imagens). `technicalPdfGenerator.ts` agora passa `wallFixation` pra ficha (Meus Contratos/Fila); o Gerar Contrato já passava.
