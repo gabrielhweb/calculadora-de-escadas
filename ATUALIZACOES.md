@@ -4,6 +4,12 @@ Registro do que cada máquina (empresa / casa) mudou no projeto. Ler antes de co
 
 # Diário
 
+### 2026-11-30 — [casa] — Gerar Contrato: escolher patamar Fixo ou Articulado — publicado
+- Sofia: no contrato ela põe patamar fixo e sai "Patamar (ARTICULADO...)" (mesmo erro do Maylon em 26/11).
+- Causa: o editor de patamar do **Gerar Contrato** (`Contract.tsx`) não tinha o seletor de tipo; todo patamar adicionado ali (+ Chegada / + Meio) nascia `type: "articulated"` e não dava pra trocar. Pela calculadora o Fixo já chegava certo no contrato (testado local: calculadora → Fixo → Contrato Opção 1 → `fixed`).
+- `Contract.tsx`: botões **Tipo de Fixação: Articulado / Fixo** em cada patamar (igual à calculadora), logo abaixo de Posição.
+- Testado local: o seletor troca o `type` do patamar nos dois sentidos; `tsc` ok. PDF do contrato não gerado. Contratos já salvos como articulado continuam assim (corrigir pelo lápis → Edição Avançada, como no Maylon, ou gerar de novo). Publicado com o "pode subir". Pendente: Sofia gerar um contrato com patamar Fixo e conferir o PDF. Acompanhar: não reconferido nesta entrada.
+
 ### 2026-11-27 — [reserva] — Contrato do Eduardo Simões Pato corrigido (patamar fixo) + Editar não volta mais a data 1 dia — publicado
 - Sofia: outro contrato que saiu com patamar retrátil em vez de fixo. PDF assinado (17/11): **Patamar Fixo Rente a Laje 1,20 × 0,80 m**, guarda-corpo em L 80/120 × 70 cm, escada 5.390, patamar 1.754, frete 340, instalação 400, total 7.489,80 (5% pix).
 - Conferido no site: igual ao Maylon, só o `type` do patamar estava `articulated`. Valores, medidas e guarda-corpo batiam. Corrigido pelo site (Meus Contratos → lápis → Edição Avançada): `"articulated"` → `"fixed"` em `selectedOption.landings[0]` e `inputData.landings[0]`. Conferido depois de recarregar: fixo nos dois, valores iguais.

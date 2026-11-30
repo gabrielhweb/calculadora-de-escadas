@@ -2381,6 +2381,28 @@ const Contract = () => {
                             )}
                           </div>
 
+                          <div className="col-span-2">
+                            <label className="text-xs font-black text-gray-800 dark:text-gray-200 mb-1 block">
+                              Tipo de Fixação:
+                            </label>
+                            <div className="flex bg-gray-100 dark:bg-gray-700 p-1 rounded">
+                              <button
+                                type="button"
+                                onClick={() => updateLanding(landing.id, { type: "articulated" })}
+                                className={`flex-1 py-1 text-xs font-bold rounded ${!landing.type || landing.type === "articulated" ? "bg-white dark:bg-gray-600 shadow text-highlight" : "text-gray-500"}`}
+                              >
+                                Articulado
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => updateLanding(landing.id, { type: "fixed" })}
+                                className={`flex-1 py-1 text-xs font-bold rounded ${landing.type === "fixed" ? "bg-white dark:bg-gray-600 shadow text-blue-600" : "text-gray-500"}`}
+                              >
+                                Fixo
+                              </button>
+                            </div>
+                          </div>
+
                           <div className="col-span-2 bg-gray-50 dark:bg-gray-700/50 p-2 rounded border border-gray-100 dark:border-gray-700">
                             <label className="text-xs font-black text-gray-800 dark:text-gray-200 mb-1 block">
                               Opções Adicionais:
