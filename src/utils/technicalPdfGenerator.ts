@@ -411,7 +411,8 @@ export const generateUnifiedTechnicalPDF = (props: TechnicalDataProps) => {
             widthCm: props.widthCm,
             cutStepType: finalCutType,
             clientName: props.clientName,
-            treadMaterial: props.treadMaterial
+            treadMaterial: props.treadMaterial,
+            wallFixation: props.wallFixation
         });
         hasFirstPageDrawn = true;
     }

@@ -14,7 +14,9 @@ export interface ProductionPdfProps {
 }
 
 export const drawProductionPage = (doc: jsPDF, props: ProductionPdfProps) => {
-    const { totalSteps, stepHeightCm, treadDepthCm, widthCm, cutStepType, clientName, landings, treadMaterial } = props;
+    const { totalSteps, stepHeightCm, treadDepthCm, widthCm, cutStepType, clientName, landings, treadMaterial, wallFixation } = props;
+    // Fixação frontal (avanço frontal): furos nas duas vigas
+    const bothSides = wallFixation === 'frontal';
 
     // Guarda-corpo/portão avulsos vêm na lista de patamares mas não são degraus nem patamares
     const numSteps = totalSteps - (landings?.filter((l: any) => !l?.isAccessoriesOnly).length || 0);
@@ -56,6 +58,10 @@ export const drawProductionPage = (doc: jsPDF, props: ProductionPdfProps) => {
         cutText = 'FUROS LADO DIREITO (VAZADO)';
         selectedImage = vazadaDireitaBase64;
     }
+    if (bothSides) {
+        cutText = isHollow ? 'FUROS NOS DOIS LADOS (VAZADO)' : 'FUROS NOS DOIS LADOS';
+        selectedImage = isHollow ? vazadaEsquerdaBase64 : lisaEsquerdaBase64;
+    }
     
     doc.text(cutText, 10, 30 + nameHeightOffset); 
 
@@ -82,6 +88,15 @@ export const drawProductionPage = (doc: jsPDF, props: ProductionPdfProps) => {
     }
     
     doc.addImage(selectedImage, 'JPEG', imgX, imgY, finalW, finalH);
+
+    if (bothSides) {
+        // Os desenhos "esquerda" só têm furos na 1ª viga: repete os 2 furos na 2ª viga (291 px à direita, medido nas imagens)
+        const holesPx = isHollow ? [[128.5, 195.5], [203.5, 343.5]] : [[114.5, 151.5], [189.5, 299.5]];
+        const pxToMm = finalW / imgProps.width;
+        doc.setDrawColor(0, 0, 0);
+        doc.setLineWidth(0.3);
+        holesPx.forEach(([x, y]) => doc.circle(imgX + (x + 291) * pxToMm, imgY + y * pxToMm, 5.5 * pxToMm, 'S'));
+    }
 
     // TEXTOS DINÂMICOS
     doc.setTextColor(0, 0, 0);

@@ -4,6 +4,11 @@ Registro do que cada máquina (empresa / casa) mudou no projeto. Ler antes de co
 
 # Diário
 
+### 2026-11-30 — [casa] — Ficha de produção: fixação frontal com furos nos dois lados — publicado
+- Sofia: contrato de avanço frontal + fixação frontal sai com o desenho errado na ficha de produção. Ela só tinha os desenhos com furos na viga esquerda ou direita, e frontal caía em "FUROS LADO ESQUERDO". Usuário confirmou: na escada de avanço frontal os furos vão **nas duas vigas**.
+- `productionPdfGenerator.ts` (`drawProductionPage`): com `wallFixation === 'frontal'` o título vira "FUROS NOS DOIS LADOS" (ou "(VAZADO)") e, sobre o desenho "esquerda" (liso ou vazado), desenha os 2 furos também na 2ª viga (291 px à direita, medido nas imagens). `technicalPdfGenerator.ts` agora passa `wallFixation` pra ficha (Meus Contratos/Fila); o Gerar Contrato já passava.
+- Vale pra qualquer fixação frontal, não só com rodinha. Testado: ficha gerada (vite-node) com metal e madeira, furos certinhos nas duas vigas; `tsc` ok. Publicado com o "pode subir". Pendente: Sofia conferir uma ficha frontal real; Rogério L Sarmento ainda com patamar articulado (perguntado ao usuário). Acompanhar: não reconferido nesta entrada.
+
 ### 2026-11-30 — [casa] — Gerar Contrato: escolher patamar Fixo ou Articulado — publicado
 - Sofia: no contrato ela põe patamar fixo e sai "Patamar (ARTICULADO...)" (mesmo erro do Maylon em 26/11).
 - Causa: o editor de patamar do **Gerar Contrato** (`Contract.tsx`) não tinha o seletor de tipo; todo patamar adicionado ali (+ Chegada / + Meio) nascia `type: "articulated"` e não dava pra trocar. Pela calculadora o Fixo já chegava certo no contrato (testado local: calculadora → Fixo → Contrato Opção 1 → `fixed`).
