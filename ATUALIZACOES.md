@@ -4,6 +4,11 @@ Registro do que cada máquina (empresa / casa) mudou no projeto. Ler antes de co
 
 # Diário
 
+### 2026-12-01 — [casa] — Recibo de visita: PDF de cobrança pra mandar depois — publicado
+- Pedido da Sofia: além do recibo/termo que ela imprime antes da visita, poder gerar a **cobrança** pra mandar depois pro cliente (modelo dela: `Cobranca_Visita_Tecnica_Rafael_Revisada.pdf`).
+- `src/components/visitas/FormularioReciboPDF.tsx`: botão novo **Gerar Cobrança (enviar depois)** do lado do Gerar PDF do Recibo, usando os mesmos campos. Sai "COBRANÇA DE VISITA TÉCNICA", "Referente ao termo de visita técnica nº" (= nº do recibo), cliente, CPF/CNPJ (se preenchido), endereço, data/horário, texto, caixa VALOR A PAGAR, dados do PIX (CNPJ 28.869.537/0001-01) e data de emissão (hoje).
+- Testado no localhost: PDF do Rafael (nº 059, R$ 180) saiu igual ao modelo; endereço numa linha só (o formulário tem um campo só de endereço, sem bairro separado).
+
 ### 2026-12-01 — [casa] — Texto da transportadora: valor da nota com o frete — publicado
 - Áudio do Paulo: o texto pra transportadora saía só com o valor da escada; o cliente paga o transporte pra gente, então a nota tem que ser escada + frete (ex.: 4.000 + 1.000 = 5.000).
 - `freightQuoteText.ts` (`getInvoiceValue`): não desconta mais o frete; "Valor da nota fiscal" = valor da venda com desconto, frete incluído. Vale em Meus Contratos (botão Frete) e na Tabela de Entregas. Regra anotada no `CLAUDE.md`.

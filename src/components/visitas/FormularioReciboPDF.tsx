@@ -271,6 +271,88 @@ export const FormularioReciboPDF: React.FC<FormularioReciboPDFProps> = ({
         doc.save(`Recibo_Visita_${clientName.replace(/[^a-zA-Z0-9]/g, '_') || 'Cliente'}.pdf`);
     };
 
+    // Cobrança mandada depois pro cliente que não fechou (mesmos dados do recibo)
+    const handleGenerateChargePDF = () => {
+        if (!receiptNumber || !clientName || !address || !visitDate || !visitTime || !visitValue) {
+            alert('Por favor, preencha todos os campos obrigatórios.');
+            return;
+        }
+
+        const doc = new jsPDF();
+        const margin = 20;
+        let yPos = margin;
+        const field = (text: string) => {
+            const lines = doc.splitTextToSize(text, 170);
+            doc.text(lines, margin, yPos);
+            yPos += (lines.length - 1) * 5 + 2;
+            doc.setLineWidth(0.3);
+            doc.line(margin, yPos, 190, yPos);
+            yPos += 8;
+        };
+
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(14);
+        doc.text('COBRANÇA DE VISITA TÉCNICA', 105, yPos, { align: 'center' });
+        yPos += 15;
+
+        doc.setFontSize(10);
+        doc.text('ZILINSKI DISTRIBUIDORA', margin, yPos);
+        yPos += 5;
+        doc.setFont('helvetica', 'normal');
+        doc.text('CNPJ: 28.869.537/0001-01', margin, yPos);
+        yPos += 5;
+        doc.text('Sede: São Paulo/SP | Fabricação: Campinas/SP', margin, yPos);
+        yPos += 15;
+
+        doc.setFont('helvetica', 'bold');
+        doc.text(`Referente ao termo de visita técnica nº ${receiptNumber}`, margin, yPos);
+        yPos += 12;
+
+        doc.setFont('helvetica', 'normal');
+        field(`Cliente: ${clientName}`);
+        if (cpfCnpj) field(`CPF/CNPJ: ${cpfCnpj}`);
+        field(`Endereço: ${address}`);
+        doc.text(`Horário: ${visitTime}`, 90, yPos);
+        field(`Data da visita: ${visitDate}`);
+        yPos += 2;
+
+        const paragraph = (text: string) => {
+            const lines = doc.splitTextToSize(text, 170);
+            doc.text(lines, margin, yPos);
+            yPos += lines.length * 5 + 4;
+        };
+        paragraph(`Em ${visitDate}, nossa equipe realizou a visita técnica no endereço acima, referente à análise de medidas, viabilidade técnica e orientações para possível fabricação de escada sob medida.`);
+        paragraph(`Solicitamos o pagamento referente à visita técnica realizada, conforme as condições previstas no termo de visita técnica nº ${receiptNumber}.`);
+
+        doc.setFillColor(238, 238, 238);
+        doc.rect(margin, yPos, 170, 16, 'F');
+        doc.setFont('helvetica', 'bold');
+        doc.text('VALOR A PAGAR', margin + 3, yPos + 10);
+        doc.setFontSize(18);
+        doc.text(formatCurrencyBRL(parseFloat(visitValue) || 0), 187, yPos + 11, { align: 'right' });
+        yPos += 28;
+
+        doc.setFontSize(10);
+        doc.text('DADOS PARA PAGAMENTO', margin, yPos);
+        yPos += 7;
+        doc.setFont('helvetica', 'normal');
+        doc.text('Forma de pagamento: PIX', margin, yPos);
+        yPos += 6;
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(11);
+        doc.text('Chave PIX (CNPJ): 28.869.537/0001-01', margin, yPos);
+        yPos += 6;
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(10);
+        doc.text('Favorecido: ZILINSKI DISTRIBUIDORA', margin, yPos);
+        yPos += 12;
+        doc.text('Após o pagamento, solicitamos o envio do comprovante para confirmação e baixa da cobrança.', margin, yPos);
+        yPos += 12;
+        doc.text(`Emissão: ${new Date().toLocaleDateString('pt-BR')}`, margin, yPos);
+
+        doc.save(`Cobranca_Visita_${clientName.replace(/[^a-zA-Z0-9]/g, '_') || 'Cliente'}.pdf`);
+    };
+
     return (
         <div className="of-plate bg-white dark:bg-gray-800 p-6 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700">
             <div className="flex justify-between items-center mb-6 border-b-2 border-highlight pb-4">
@@ -365,7 +447,13 @@ export const FormularioReciboPDF: React.FC<FormularioReciboPDFProps> = ({
                     )}
                 </div>
 
-                <div className="pt-4 border-t border-gray-200 dark:border-gray-700 flex justify-end">
+                <div className="pt-4 border-t border-gray-200 dark:border-gray-700 flex flex-wrap justify-end gap-3">
+                    <button
+                        onClick={handleGenerateChargePDF}
+                        className="bg-white dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 text-gray-900 dark:text-white border-2 border-gray-300 dark:border-gray-600 font-black py-3 px-6 rounded-lg transition-colors shadow-md cursor-pointer"
+                    >
+                        Gerar Cobrança (enviar depois)
+                    </button>
                     <button
                         onClick={handleGeneratePDF}
                         className="bg-highlight hover:bg-amber-600 text-gray-950 font-black py-3 px-6 rounded-lg transition-colors flex items-center gap-2 shadow-md cursor-pointer"
