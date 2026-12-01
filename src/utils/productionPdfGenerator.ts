@@ -118,7 +118,8 @@ export const drawProductionPage = (doc: jsPDF, props: ProductionPdfProps) => {
     const pisadaWidth = doc.getTextWidth(pisadaText);
     doc.setFontSize(16);
     doc.setFont('helvetica', 'bold');
-    const displayPisada = treadDepthMm + 10; // Sempre 10mm a mais que o contrato
+    // 10mm a mais que o contrato; na frontal (de correr) a viga fica igual ao pisante
+    const displayPisada = bothSides ? treadDepthMm : treadDepthMm + 10;
     doc.text(`${displayPisada}mm`, 88 + pisadaWidth + 2, 86);
     
     doc.setFontSize(10);

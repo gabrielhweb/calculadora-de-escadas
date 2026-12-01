@@ -4,6 +4,11 @@ Registro do que cada máquina (empresa / casa) mudou no projeto. Ler antes de co
 
 # Diário
 
+### 2026-12-01 — [casa] — Ficha de produção: pisada da viga na frontal sem os 10 mm a mais — publicado
+- Pedido do usuário (áudio + ficha do Felipe Del Rio Jantke): na escada de correr (fixação frontal, furos nos dois lados) o pai dele disse que a pisada da viga é a mesma do pisante. Ficha saía "pisada 130mm" com pisante 120; tem que sair 120.
+- `src/utils/productionPdfGenerator.ts`: `displayPisada` = pisante quando `wallFixation === 'frontal'`; nas outras continua pisante + 10 mm.
+- `tsc` 0 erros. Não gerei a ficha no site (login não funciona no localhost).
+
 ### 2026-12-01 — [casa] — 3D/2D da fixação frontal igual à escada real — publicado
 - Vídeos do usuário (escada retrátil de avanço frontal, com rodinha; sem rodinha funciona igual): as duas vigas ficam presas na **frente da laje / parede de cima**; pra fechar, empurra o pé até a parede e a escada fica quase em pé (o topo passa da laje), com os degraus sempre na horizontal. O 3D desenhava a escada dobrando de lado (igual à lateral).
 - `StaircaseVisualizer.tsx`: `FrontalStairModel` novo (usado quando `wallFixation === 'frontal'`): vigas e corrimão dos dois lados, degraus horizontais, abre/fecha girando no topo até ~86°, rodinhas se `hasWheels`; parede da frente + laje de cima + 2 chapas de fixação laranja no topo. Lateral continua igual.
