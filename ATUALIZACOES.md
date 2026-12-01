@@ -4,6 +4,11 @@ Registro do que cada máquina (empresa / casa) mudou no projeto. Ler antes de co
 
 # Diário
 
+### 2026-12-01 — [casa] — Ficha de produção da frontal: "furos idênticos ao corpo da escada" e furos em negrito — publicado
+- Pedido do usuário (áudio + modelo do Felipe Del Rio Jantke): na fixação frontal, trocar "FUROS NOS DOIS LADOS" por **"FUROS IDÊNTICOS AO CORPO DA ESCADA"** (com marca-texto amarelo), furos em negrito e 2 furos no pisante.
+- `src/utils/productionPdfGenerator.ts`: texto novo com fundo amarelo (fonte 11 no vazado pra não encostar no "QUANTIDADE DE DEGRAUS"); nas duas vigas, cada furo virou um par em negrito (o do desenho + outro 8 mm antes, subindo a viga); no pisante liso, 2 furos em negrito perto das abas do U (o vazado já tem furos no desenho). Lateral esquerda/direita não muda.
+- Conferido gerando a página da frontal (liso e vazado) fora do site e vendo o PNG; `tsc` 0 erros. O modelo do usuário mostrava "pisada 136mm" (pisante 126), mas ele foi feito antes da regra publicada hoje (frontal = pisada igual ao pisante); mantive 126 — confirmar.
+
 ### 2026-12-01 — [casa] — Ficha de produção: pisada da viga na frontal sem os 10 mm a mais — publicado
 - Pedido do usuário (áudio + ficha do Felipe Del Rio Jantke): na escada de correr (fixação frontal, furos nos dois lados) o pai dele disse que a pisada da viga é a mesma do pisante. Ficha saía "pisada 130mm" com pisante 120; tem que sair 120.
 - `src/utils/productionPdfGenerator.ts`: `displayPisada` = pisante quando `wallFixation === 'frontal'`; nas outras continua pisante + 10 mm.

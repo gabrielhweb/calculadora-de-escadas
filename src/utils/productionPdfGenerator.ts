@@ -59,11 +59,15 @@ export const drawProductionPage = (doc: jsPDF, props: ProductionPdfProps) => {
         selectedImage = vazadaDireitaBase64;
     }
     if (bothSides) {
-        cutText = isHollow ? 'FUROS NOS DOIS LADOS (VAZADO)' : 'FUROS NOS DOIS LADOS';
+        cutText = isHollow ? 'FUROS IDÊNTICOS AO CORPO DA ESCADA (VAZADO)' : 'FUROS IDÊNTICOS AO CORPO DA ESCADA';
         selectedImage = isHollow ? vazadaEsquerdaBase64 : lisaEsquerdaBase64;
+        // Marca-texto amarelo atrás do aviso, como no modelo da produção
+        if (isHollow) doc.setFontSize(11); // senão encosta no "QUANTIDADE DE DEGRAUS"
+        doc.setFillColor(253, 224, 71);
+        doc.rect(9, 25 + nameHeightOffset, doc.getTextWidth(cutText) + 2, 7, 'F');
     }
-    
-    doc.text(cutText, 10, 30 + nameHeightOffset); 
+
+    doc.text(cutText, 10, 30 + nameHeightOffset);
 
     // Material do pisante sempre visível na produção (Chapa Xadrez usa o desenho liso, então precisa estar escrito)
     const treadLabel: Record<string, string> = { chapa_xadrez: 'PISANTE: CHAPA XADREZ', chapa_vazada: 'PISANTE: CHAPA VAZADA', metal: 'PISANTE: METAL', wood: 'PISANTE: MADEIRA' };
@@ -90,12 +94,25 @@ export const drawProductionPage = (doc: jsPDF, props: ProductionPdfProps) => {
     doc.addImage(selectedImage, 'JPEG', imgX, imgY, finalW, finalH);
 
     if (bothSides) {
-        // Os desenhos "esquerda" só têm furos na 1ª viga: repete os 2 furos na 2ª viga (291 px à direita, medido nas imagens)
+        // Furos idênticos nas duas vigas (a 2ª fica 291 px à direita, medido nas imagens), em negrito e em par:
+        // o furo do desenho + outro 8 mm antes, subindo a viga (modelo da produção)
         const holesPx = isHollow ? [[128.5, 195.5], [203.5, 343.5]] : [[114.5, 151.5], [189.5, 299.5]];
         const pxToMm = finalW / imgProps.width;
+        const r = 5.5 * pxToMm;
         doc.setDrawColor(0, 0, 0);
-        doc.setLineWidth(0.3);
-        holesPx.forEach(([x, y]) => doc.circle(imgX + (x + 291) * pxToMm, imgY + y * pxToMm, 5.5 * pxToMm, 'S'));
+        doc.setFillColor(255, 255, 255);
+        doc.setLineWidth(0.8);
+        [0, 291].forEach((dx) => holesPx.forEach(([x, y]) => {
+            const cx = imgX + (x + dx) * pxToMm, cy = imgY + y * pxToMm;
+            doc.circle(cx, cy, r, 'FD');
+            doc.circle(cx - 8, cy - 4, r, 'FD');
+        }));
+        // Pisante liso: 2 furos perto das abas do U (o vazado já tem os furos no desenho)
+        if (!isHollow) {
+            doc.circle(240, 82, r, 'FD');
+            doc.circle(261.5, 82, r, 'FD');
+        }
+        doc.setLineWidth(0.2);
     }
 
     // TEXTOS DINÂMICOS
