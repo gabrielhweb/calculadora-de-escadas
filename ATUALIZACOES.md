@@ -4,6 +4,12 @@ Registro do que cada máquina (empresa / casa) mudou no projeto. Ler antes de co
 
 # Diário
 
+### 2026-12-01 — [casa] — 3D/2D da fixação frontal igual à escada real — publicado
+- Vídeos do usuário (escada retrátil de avanço frontal, com rodinha; sem rodinha funciona igual): as duas vigas ficam presas na **frente da laje / parede de cima**; pra fechar, empurra o pé até a parede e a escada fica quase em pé (o topo passa da laje), com os degraus sempre na horizontal. O 3D desenhava a escada dobrando de lado (igual à lateral).
+- `StaircaseVisualizer.tsx`: `FrontalStairModel` novo (usado quando `wallFixation === 'frontal'`): vigas e corrimão dos dois lados, degraus horizontais, abre/fecha girando no topo até ~86°, rodinhas se `hasWheels`; parede da frente + laje de cima + 2 chapas de fixação laranja no topo. Lateral continua igual.
+- 2D (Lateral): na frontal desenha a parede da frente embaixo da chegada, a chapa de fixação laranja na frente da laje com o texto "Fixação frontal (na frente da laje)" e o contorno da escada fechada em pontilhado; tira o "PAREDE" do fundo.
+- Testado no localhost (Calculadora → Fixação Frontal → Visualizador): 2D com as marcações, 3D fechada em pé encostada e aberta inclinada até a laje; `tsc` 0 erros. Se algum PDF usa a imagem do 2D do visualizador, as marcações aparecem nele também (não conferido).
+
 ### 2026-12-01 — [casa] — Recibo de visita: PDF de cobrança pra mandar depois — publicado
 - Pedido da Sofia: além do recibo/termo que ela imprime antes da visita, poder gerar a **cobrança** pra mandar depois pro cliente (modelo dela: `Cobranca_Visita_Tecnica_Rafael_Revisada.pdf`).
 - `src/components/visitas/FormularioReciboPDF.tsx`: botão novo **Gerar Cobrança (enviar depois)** do lado do Gerar PDF do Recibo, usando os mesmos campos. Sai "COBRANÇA DE VISITA TÉCNICA", "Referente ao termo de visita técnica nº" (= nº do recibo), cliente, CPF/CNPJ (se preenchido), endereço, data/horário, texto, caixa VALOR A PAGAR, dados do PIX (CNPJ 28.869.537/0001-01) e data de emissão (hoje).

@@ -221,6 +221,84 @@ const StairModel: React.FC<{
   );
 };
 
+// Fixação frontal (avanço frontal): as duas vigas ficam presas na frente da laje/parede de cima.
+// Pra fechar, empurra o pé até a parede: as vigas ficam quase em pé (o topo passa da laje) e os degraus continuam na horizontal.
+const FrontalStairModel: React.FC<{
+  isOpen: boolean;
+  totalHeightM: number;
+  totalLengthM: number;
+  stairWidth: number;
+  treadDepth: number;
+  stepsCount: number;
+  materialProp: 'madeira' | 'metal';
+  hasCorrimao: boolean;
+  handrailHeightM: number;
+  supportThicknessM: number;
+  handrailThicknessM: number;
+  hasWheels: boolean;
+}> = ({ isOpen, totalHeightM, totalLengthM, stairWidth, treadDepth, stepsCount, materialProp, hasCorrimao, handrailHeightM, supportThicknessM, handrailThicknessM, hasWheels }) => {
+  const barLength = Math.sqrt(totalHeightM ** 2 + totalLengthM ** 2);
+  const openAngle = Math.atan2(totalHeightM, totalLengthM);
+  const closedAngle = (86 * Math.PI) / 180;
+  const { t } = useSpring({ t: isOpen ? 0 : 1, config: { mass: 2, tension: 150, friction: 30 } });
+  const angle = t.to(v => openAngle + (closedAngle - openAngle) * v);
+
+  const stepColor = materialProp === 'madeira' ? '#8b5a2b' : '#3f4247';
+  const metallicColor = '#2f3136';
+  const treadThicknessM = materialProp === 'madeira' ? 0.03 : 0.006;
+  const plateThicknessM = 0.008;
+  const sides = [-stairWidth / 2, stairWidth / 2];
+  const railHeights = [handrailHeightM, handrailHeightM * 0.66, handrailHeightM * 0.33];
+  const postsCount = Math.max(2, Math.round(barLength / 1.0) + 1);
+
+  // Ponto a uma fração f da viga (0 = topo na frente da laje, 1 = pé no chão)
+  const yAt = (f: number) => angle.to(a => barLength * Math.sin(a) * (1 - f));
+  const zAt = (f: number) => angle.to(a => barLength * Math.cos(a) * f);
+  const bar = (key: string, x: number, thickness: number, height: number, lift: number) => (
+    <animated.mesh key={key} position-x={x} position-y={yAt(0.5).to(y => y + lift)} position-z={zAt(0.5)} rotation-x={angle}>
+      <boxGeometry args={[thickness, height, barLength]} />
+      <meshStandardMaterial color={metallicColor} metalness={0.7} roughness={0.3} />
+    </animated.mesh>
+  );
+
+  return (
+    <group>
+      {sides.map(x => (
+        <group key={`side-${x}`}>
+          {bar(`stringer-${x}`, x, plateThicknessM, 0.12, 0)}
+          {hasCorrimao && railHeights.map((h, r) => bar(`rail-${x}-${r}`, x, handrailThicknessM, handrailThicknessM, h))}
+          {hasCorrimao && Array.from({ length: postsCount }).map((_, i) => {
+            const f = i / (postsCount - 1);
+            return (
+              <animated.mesh key={`post-${x}-${i}`} position-x={x} position-y={yAt(f).to(y => y + handrailHeightM / 2)} position-z={zAt(f)}>
+                <boxGeometry args={[supportThicknessM, handrailHeightM, supportThicknessM]} />
+                <meshStandardMaterial color={metallicColor} metalness={0.8} roughness={0.2} />
+              </animated.mesh>
+            );
+          })}
+          {hasWheels && (
+            <animated.mesh position-x={x} position-y={0.04} position-z={zAt(1)} rotation-z={Math.PI / 2}>
+              <cylinderGeometry args={[0.04, 0.04, 0.03, 16]} />
+              <meshStandardMaterial color="#111827" />
+            </animated.mesh>
+          )}
+        </group>
+      ))}
+
+      {/* Degraus: sempre na horizontal, entre as duas vigas */}
+      {Array.from({ length: stepsCount }).map((_, i) => {
+        const f = (i + 0.5) / stepsCount;
+        return (
+          <animated.mesh key={`tread-${i}`} position-x={0} position-y={yAt(f)} position-z={zAt(f)}>
+            <boxGeometry args={[stairWidth - plateThicknessM * 2, treadThicknessM, treadDepth]} />
+            <meshStandardMaterial color={stepColor} metalness={materialProp === 'metal' ? 0.5 : 0.1} roughness={materialProp === 'metal' ? 0.4 : 0.8} />
+          </animated.mesh>
+        );
+      })}
+    </group>
+  );
+};
+
 const Interactive3DStair: React.FC<{
   option: ProposalOption;
   totalHeight: number;
@@ -279,8 +357,24 @@ const Interactive3DStair: React.FC<{
                 onPointerOver={() => document.body.style.cursor = 'pointer'}
                 onPointerOut={() => document.body.style.cursor = 'auto'}
               >
-                <StairModel 
-                  isOpen={isOpen} 
+                {wallFixation === 'frontal' ? (
+                <FrontalStairModel
+                  isOpen={isOpen}
+                  totalHeightM={totalHeightM}
+                  totalLengthM={totalLengthM}
+                  stairWidth={stairWidth}
+                  treadDepth={treadDepth}
+                  stepsCount={stepsCount}
+                  materialProp={materialProp}
+                  hasCorrimao={hasCorrimao}
+                  handrailHeightM={handrailHeightM}
+                  supportThicknessM={supportThicknessM}
+                  handrailThicknessM={handrailThicknessM}
+                  hasWheels={!!inputData?.hasWheels}
+                />
+                ) : (
+                <StairModel
+                  isOpen={isOpen}
                   totalHeightM={totalHeightM} 
                   totalLengthM={totalLengthM} 
                   stairWidth={stairWidth} 
@@ -293,6 +387,7 @@ const Interactive3DStair: React.FC<{
                   handrailThicknessM={handrailThicknessM}
                   stringerBandM={stringerBandM}
                 />
+                )}
               </group>
 
               {/* Wall */}
@@ -302,10 +397,23 @@ const Interactive3DStair: React.FC<{
                       <meshStandardMaterial color="#cbd5e1" />
                   </mesh>
               ) : (
-                  <mesh position={[0, totalHeightM / 2, -0.4]}>
-                      <boxGeometry args={[stairWidth + 2, totalHeightM + 2, 0.2]} />
-                      <meshStandardMaterial color="#cbd5e1" />
-                  </mesh>
+                  <group>
+                      {/* Parede da frente (embaixo do mezanino), laje de cima e as chapas de fixação no topo */}
+                      <mesh position={[0, totalHeightM / 2, -treadDepth / 2 - 0.11]}>
+                          <boxGeometry args={[stairWidth + 2, totalHeightM, 0.2]} />
+                          <meshStandardMaterial color="#cbd5e1" />
+                      </mesh>
+                      <mesh position={[0, totalHeightM - 0.075, -treadDepth / 2 - 0.76]}>
+                          <boxGeometry args={[stairWidth + 2, 0.15, 1.5]} />
+                          <meshStandardMaterial color="#94a3b8" />
+                      </mesh>
+                      {[-stairWidth / 2, stairWidth / 2].map(x => (
+                          <mesh key={x} position={[x, totalHeightM - 0.1, -treadDepth / 2 - 0.005]}>
+                              <boxGeometry args={[0.1, 0.25, 0.01]} />
+                              <meshStandardMaterial color="#b45309" metalness={0.6} roughness={0.4} />
+                          </mesh>
+                      ))}
+                  </group>
               )}
           </group>
 
@@ -641,6 +749,7 @@ const StaircaseVisualizer: React.FC<StaircaseVisualizerProps> = ({
   const isLastFlush = topLanding && topLanding.isFlushWithSlab;
 
   const drawStairEndX = margin + drawTotalLength;
+  const isFrontal = inputData?.wallFixation === 'frontal';
   // Opening value calculation
   const calculatedOpeningSize = (margin + drawTotalLength) - drawSlabEdgeX;
   // Ensure visual opening is reasonable if no slab info (infinite)
@@ -1083,7 +1192,7 @@ const StaircaseVisualizer: React.FC<StaircaseVisualizerProps> = ({
                 fill="#f1f5f9" 
                 stroke="none" 
             />
-            <text x={margin + 10} y={floorY - 20} fill="#cbd5e1" fontSize="40" fontWeight="bold" opacity="0.5">PAREDE</text>
+            {!isFrontal && <text x={margin + 10} y={floorY - 20} fill="#cbd5e1" fontSize="40" fontWeight="bold" opacity="0.5">PAREDE</text>}
             
             {/* Linhas de Chão e Teto */}
             <line x1={-1000} y1={floorY} x2={svgWidth + 1000} y2={floorY} stroke="#333" strokeWidth="4" />
@@ -1126,6 +1235,23 @@ const StaircaseVisualizer: React.FC<StaircaseVisualizerProps> = ({
                     </g>
                 )}
             </g>
+
+            {/* Fixação frontal: chapas no topo presas na frente da laje; fechada, a escada fica em pé encostada na parede da frente */}
+            {isFrontal && (() => {
+                const topX = isMirrored ? margin : drawStairEndX;
+                const dir = isMirrored ? 1 : -1;
+                const closedH = Math.sqrt((totalHeight || 300) ** 2 + stairRunLength ** 2);
+                return (
+                    <g>
+                        <line x1={topX} y1={slabBottomY} x2={topX} y2={floorY} stroke="#64748b" strokeWidth="4" />
+                        <rect x={Math.min(topX, topX + dir * drawTreadDepth)} y={floorY - closedH} width={drawTreadDepth} height={closedH} fill="none" stroke="#b45309" strokeWidth="2" strokeDasharray="8 6" />
+                        <rect x={topX - 4} y={ceilingY - 4} width={8} height={(slabThickness || 15) + 24} fill="#b45309" stroke="#78350f" strokeWidth="1" />
+                        <line x1={topX} y1={ceilingY + 10} x2={topX - dir * 50} y2={ceilingY - 60} stroke="#b45309" strokeWidth="2" />
+                        <text x={topX - dir * 55} y={ceilingY - 66} fill="#b45309" fontSize="14" fontWeight="bold" textAnchor={isMirrored ? 'end' : 'start'}>Fixação frontal (na frente da laje)</text>
+                        <text x={topX + dir * (drawTreadDepth + 8)} y={floorY - 20} fill="#b45309" fontSize="12" fontWeight="bold" textAnchor={isMirrored ? 'start' : 'end'}>Fechada (pontilhado)</text>
+                    </g>
+                );
+            })()}
 
             {/* Cotas e Medidas */}
             <g>
