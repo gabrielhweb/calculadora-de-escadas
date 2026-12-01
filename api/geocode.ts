@@ -18,7 +18,7 @@ export default async function handler(req: any, res: any) {
     if (cep.length === 8) attempts.push(cep);
     if (text) {
         // "Rua X, 51, Centro, Osasco, - SP" → "Rua X 51, Centro, Osasco, SP"; por último só "Osasco, SP"
-        const clean = text.replace(/,\s*-\s*/g, ', ').replace(/\s+-\s+/g, ', ').replace(/,\s*,/g, ',').trim();
+        const clean = text.replace(/\bn[º°]\s*/gi, '').replace(/,\s*-\s*/g, ', ').replace(/\s+-\s+/g, ', ').replace(/,\s*,/g, ',').trim();
         attempts.push(clean);
         const parts = clean.split(',').map(p => p.trim()).filter(Boolean);
         const uf = parts.length > 1 && /^[A-Za-z]{2}$/.test(parts[parts.length - 1]) ? parts[parts.length - 1] : '';

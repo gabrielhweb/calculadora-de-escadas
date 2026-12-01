@@ -8,6 +8,7 @@ import { Visita, ApiUtilizada } from '../components/visitas/types';
 import { FormularioReciboPDF } from '../components/visitas/FormularioReciboPDF';
 import { TabelaVisitasView } from '../components/visitas/TabelaVisitasView';
 import { RotasItinerario } from '../components/visitas/RotasItinerario';
+import { PontoPartida, Ponto, precisaLocalizar, localizarEndereco } from '../components/visitas/PontoPartida';
 import PageTitle from '../components/PageTitle';
 import InfoTip from '../components/InfoTip';
 
@@ -71,6 +72,7 @@ export default function VisitReceipt() {
     const [loading, setLoading] = useState<boolean>(false);
     const [apiUtilizada, setApiUtilizada] = useState<ApiUtilizada>(null);
     const [errorMsg, setErrorMsg] = useState<string | null>(null);
+    const [partida, setPartida] = useState<Ponto | null>(null);
 
     const [dadosReciboPreenchido, setDadosReciboPreenchido] = useState<{
         cliente: string;
@@ -158,12 +160,21 @@ export default function VisitReceipt() {
         }
     };
 
+    // Depois de salvar, procura a coordenada do endereço (sem travar a tela); se não achar, tenta de novo no Calcular Rota
+    const localizarDepois = (v: Visita) => {
+        if (!precisaLocalizar(v)) return;
+        localizarEndereco(v.endereco)
+            .then((g) => salvarVisitas((lista) => lista.map((x) =>
+                x.id === v.id && x.endereco === v.endereco ? { ...x, latitude: g.lat, longitude: g.lng, geoEndereco: v.endereco } : x)))
+            .catch((e) => console.warn('Não achei no mapa a visita', v.cliente, e));
+    };
+
     const handleAdicionarVisita = (nova: Visita) => {
-        salvarVisitas((prev) => [...prev, nova]);
+        salvarVisitas((prev) => [...prev, nova]).then((ok) => ok && localizarDepois(nova));
     };
 
     const handleAtualizarVisita = (atualizada: Visita) => {
-        salvarVisitas((prev) => prev.map((v) => (v.id === atualizada.id ? atualizada : v)));
+        salvarVisitas((prev) => prev.map((v) => (v.id === atualizada.id ? atualizada : v))).then((ok) => ok && localizarDepois(atualizada));
     };
 
     const handleRemoverVisita = (id: string) => {
@@ -182,13 +193,47 @@ export default function VisitReceipt() {
         setErrorMsg(null);
 
         try {
+            // Visitas cadastradas sem coordenada ficavam todas no centro de SP: localiza pelo endereço antes de montar a rota
+            const achadas = new Map<string, { lat: number; lng: number }>();
+            const naoAchadas: string[] = [];
+            for (const v of visitas.filter(precisaLocalizar)) {
+                try {
+                    achadas.set(String(v.id), await localizarEndereco(v.endereco));
+                } catch {
+                    naoAchadas.push(v.cliente);
+                }
+            }
+            if (achadas.size > 0) {
+                await salvarVisitas((lista) => lista.map((v) => {
+                    const g = achadas.get(String(v.id));
+                    return g ? { ...v, latitude: g.lat, longitude: g.lng, geoEndereco: v.endereco } : v;
+                }));
+            }
+            const comLocal = visitas
+                .map((v) => {
+                    const g = achadas.get(String(v.id));
+                    return g ? { ...v, latitude: g.lat, longitude: g.lng, geoEndereco: v.endereco } : v;
+                })
+                .filter((v) => !precisaLocalizar(v));
+
+            // Ponto de partida entra como primeira parada e sai da resposta
+            const PARTIDA_ID = '__partida';
             const payload = {
-                visitas: visitas.map((v) => ({
-                    id: v.id,
-                    latitude: v.latitude,
-                    longitude: v.longitude,
-                })),
+                visitas: [
+                    ...(partida ? [{ id: PARTIDA_ID, latitude: partida.lat, longitude: partida.lng }] : []),
+                    ...comLocal.map((v) => ({
+                        id: v.id,
+                        latitude: v.latitude,
+                        longitude: v.longitude,
+                    })),
+                ],
             };
+            if (naoAchadas.length > 0) {
+                setErrorMsg(`Não achei no mapa o endereço de: ${naoAchadas.join(', ')}. Confira o endereço (com cidade) — essas ficaram no fim da lista.`);
+            }
+            if (payload.visitas.length < 2) {
+                return;
+            }
 
             const token = await auth.currentUser?.getIdToken();
             const response = await fetch('/api/calcular-rota-diaria', {
@@ -210,7 +255,7 @@ export default function VisitReceipt() {
                 visitas: Array<{ id: string; latitude: number; longitude: number }>;
             } = await response.json();
 
-            const visitasMap = new Map(visitas.map((v) => [String(v.id), v]));
+            const visitasMap = new Map(comLocal.map((v) => [String(v.id), v]));
             const visitasReordenadas: Visita[] = [];
 
             for (const item of data.visitas) {
@@ -220,7 +265,7 @@ export default function VisitReceipt() {
                 }
             }
 
-            if (visitasReordenadas.length === visitas.length) {
+            if (visitasReordenadas.length === comLocal.length) {
                 // Reordena pela rota usando os ids, mantendo no fim qualquer visita que outra pessoa adicionou nesse meio tempo
                 const ordem = new Map(visitasReordenadas.map((v, idx) => [String(v.id), idx]));
                 salvarVisitas((lista) =>
@@ -296,6 +341,10 @@ export default function VisitReceipt() {
 
             {/* Conteúdo da Subpágina Ativa */}
             <main>
+                {subpaginaAtiva !== 'pdf' && (
+                    <PontoPartida visitas={visitas} partida={partida} onPartida={setPartida} />
+                )}
+
                 {subpaginaAtiva === 'tabela' && (
                     <TabelaVisitasView
                         visitas={visitas}

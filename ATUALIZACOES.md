@@ -4,6 +4,14 @@ Registro do que cada máquina (empresa / casa) mudou no projeto. Ler antes de co
 
 # Diário
 
+### 2026-12-01 — [casa] — Visitas: localizar endereço, ponto de partida e distâncias; Tabela de Entregas: filtro de datas — publicado
+- Áudios do Paulo (01/12): (1) a distância das visitas "não funciona"; (2) poder escolher de onde sai (ex.: a instalação do dia) e ver qual visita fica mais perto, ou partir de uma das visitas; (3) na Tabela de Entregas, filtro de datas pra imprimir só um período (opcional, resto fica igual).
+- **Causa do (1):** a Nova Visita salvava latitude/longitude do centro de SP (-23,5505 / -46,6333) quando ninguém digitava a coordenada (o ViaCEP só dá o endereço). Todas as visitas ficavam no mesmo ponto e a rota/distância não servia.
+- `src/components/visitas/PontoPartida.tsx` (novo): `precisaLocalizar` (coordenada padrão de SP ou endereço mudou), `localizarEndereco` (usa o `/api/geocode` do mapa das entregas) e o painel **Ponto de partida (opcional)**: clientes em produção (usa `deliveryGeo` do contrato ou localiza o endereço), uma das visitas ou outro endereço; lista **Distâncias (linha reta)** de cada visita da partida e da parada anterior, e qual é a mais perto.
+- `VisitReceipt.tsx`: depois de salvar uma visita localiza o endereço sozinho; o **Calcular Melhor Rota** localiza as que faltam, salva (campo novo `geoEndereco` em `types.ts`), avisa quais endereços não achou, e se tiver ponto de partida ele entra como 1ª parada (sai da lista no fim). `api/geocode.ts`: tira o "nº" do endereço antes de procurar.
+- `DeliveriesTable.tsx`: "Entrega de __ até __" do lado do Imprimir filtra a tabela (e a impressão) pela Data entrega; × limpa. Barra de botões agora quebra linha (não passa da tela).
+- Testado: geocode com 3 endereços reais (Sorocaba, sede, fábrica) ok; regra `precisaLocalizar` e distância (sede → fábrica 91 km) com asserts; telas montadas no local; `tsc` 0 erros. Não testado com dados (navegador deslogou; localhost não loga). Visitas antigas que estavam no centro de SP são localizadas no próximo Calcular Melhor Rota. A distância da Tabela de Entregas (mapa/"Perto até") não mexida: precisa de login pra conferir. Publicado com o "pode subir". Pendente: Paulo/Sofia testarem as visitas com endereço de verdade e o filtro de datas. Acompanhar: não reconferido nesta entrada.
+
 ### 2026-11-30 — [casa] — Meus Contratos: custo do corte a laser no "Falta Assinar" — publicado
 - Áudio da Sofia: quer ver o valor do aço (escada e patamar) já no Falta Assinar, pra conferir com o orçamento do Jefferson antes de mandar pra produção (se mandar antes, cai na Tabela de Entregas sem estar confirmado).
 - `ContractsList.tsx`: card do **Falta Assinar** mostra "Corte a laser (Jefferson)": Escada (`estimateLaserCutCost`), Patamar (`calcLandingsWeightKg` × R$ 14,24/kg) e Total — mesma conta do custo no Controle de Contratos. Só aparece se tiver medidas.

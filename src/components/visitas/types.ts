@@ -13,6 +13,7 @@ export interface Visita {
     status: StatusVisita;
     latitude: number;
     longitude: number;
+    geoEndereco?: string; // endereço que gerou a latitude/longitude (se mudar, localiza de novo)
     valorVisita?: number;
     valorCobrado?: number | string;
     quandoCobrar?: string;

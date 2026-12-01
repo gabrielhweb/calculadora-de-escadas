@@ -30,6 +30,9 @@ export const DeliveriesTable: React.FC = () => {
     const [showMap, setShowMap] = useState(false);
     const [mapFocusId, setMapFocusId] = useState<string | null>(null);
     const [radiusKm, setRadiusKm] = useState(readSavedRadius);
+    // Filtro opcional pela Data entrega (pra imprimir só um período); vazio = todas
+    const [dateFrom, setDateFrom] = useState('');
+    const [dateTo, setDateTo] = useState('');
     const [orientation, setOrientation] = useState<'landscape' | 'portrait'>(() => {
         try { return localStorage.getItem('entregas_orientacao') === 'portrait' ? 'portrait' : 'landscape'; } catch { return 'landscape'; }
     });
@@ -785,6 +788,13 @@ export const DeliveriesTable: React.FC = () => {
     };
 
     // Localização de cada entrega (mapa + aviso "perto de outra entrega" na coluna Localização)
+    const visibleContracts = (dateFrom || dateTo)
+        ? contracts.filter(c => {
+            const d = String(c.deliveryDate || '').slice(0, 10);
+            return !!d && (!dateFrom || d >= dateFrom) && (!dateTo || d <= dateTo);
+        })
+        : contracts;
+
     const mapItems = useMemo(() => contracts.map((contract): DeliveryMapItem => {
         // Mesmo endereço que aparece na coluna Localização
         const data = parseContractData(contract.contractData, contract);
@@ -863,7 +873,7 @@ export const DeliveriesTable: React.FC = () => {
                 `}
             </style>
 
-            <div className="flex justify-between items-center mb-6 print-hidden">
+            <div className="flex flex-wrap justify-between items-center gap-4 mb-6 print-hidden">
                 <div>
                     <PageTitle info="Entregas programadas, com medidas da escada fechada e texto pronto pra cotar com a transportadora.">
                       Tabela de Entregas
@@ -875,7 +885,7 @@ export const DeliveriesTable: React.FC = () => {
                         </p>
                     )}
                 </div>
-                <div className="flex gap-2">
+                <div className="flex flex-wrap gap-2">
                     <button 
                         onClick={handleAddManualContract}
                         className="bg-green-600 hover:bg-green-700 text-white px-5 py-2.5 rounded-lg font-bold shadow-md flex items-center gap-2 transition-colors"
@@ -918,6 +928,18 @@ export const DeliveriesTable: React.FC = () => {
                     >
                         <Icon name="pin" /> Mapa
                     </button>
+                    <label
+                        className="px-3 py-1.5 rounded-lg font-bold border border-gray-300 dark:border-gray-600 bg-white dark:bg-gray-700 text-gray-800 dark:text-gray-200 flex items-center gap-2 text-sm"
+                        title="Mostrar e imprimir só as entregas com Data entrega nesse período (deixe em branco pra ver todas)"
+                    >
+                        Entrega de
+                        <input type="date" value={dateFrom} onChange={(e) => setDateFrom(e.target.value)} className="bg-transparent border-b border-gray-400 text-sm" aria-label="Data de entrega a partir de" />
+                        até
+                        <input type="date" value={dateTo} onChange={(e) => setDateTo(e.target.value)} className="bg-transparent border-b border-gray-400 text-sm" aria-label="Data de entrega até" />
+                        {(dateFrom || dateTo) && (
+                            <button type="button" onClick={() => { setDateFrom(''); setDateTo(''); }} className="text-red-600 font-black px-1" title="Limpar o filtro de datas">×</button>
+                        )}
+                    </label>
                     <button
                         onClick={handlePrint}
                         className="bg-amber-600 hover:bg-amber-700 text-white px-5 py-2.5 rounded-lg font-bold shadow-md flex items-center gap-2 transition-colors"
@@ -960,14 +982,14 @@ export const DeliveriesTable: React.FC = () => {
                             </tr>
                         </thead>
                         <tbody className="divide-y divide-gray-200 dark:divide-gray-700">
-                            {contracts.length === 0 ? (
+                            {visibleContracts.length === 0 ? (
                                 <tr>
                                     <td colSpan={8} className="p-8 text-center text-gray-500 dark:text-gray-400 print-hidden">
-                                        Nenhuma entrega em produção no momento.
+                                        {contracts.length === 0 ? 'Nenhuma entrega em produção no momento.' : 'Nenhuma entrega com Data entrega nesse período.'}
                                     </td>
                                 </tr>
                             ) : (
-                                contracts.map(contract => {
+                                visibleContracts.map(contract => {
                                     const data = parseContractData(contract.contractData, contract);
                                     const address = (contract.customAddress !== undefined && contract.customAddress.trim() !== '') ? contract.customAddress : getFullAddress(data?.userData);
                                     
