@@ -78,7 +78,7 @@ export const resolveFreightInfo = (contract: any, data: any, measurements?: stri
     return freightInfo;
 };
 
-// Valor da nota = valor de venda (já com desconto) menos o frete
+// Valor da nota = valor de venda (já com desconto), com o frete incluído: o cliente paga o transporte pra gente (ex.: escada 4.000 + frete 1.000 = nota 5.000)
 export const getInvoiceValue = (data: any, contract?: any, queueItem?: any) => {
     const base = extractNum(
         getProp(data, 'baseTotalValue')
@@ -87,8 +87,7 @@ export const getInvoiceValue = (data: any, contract?: any, queueItem?: any) => {
         ?? contract?.totalValue
         ?? queueItem?.value
     );
-    const freight = extractNum(getProp(data, 'freightCost'));
-    return Math.max(0, base - freight);
+    return Math.max(0, base);
 };
 
 interface FreightQuoteParams {

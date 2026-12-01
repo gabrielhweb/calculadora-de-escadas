@@ -4,6 +4,11 @@ Registro do que cada máquina (empresa / casa) mudou no projeto. Ler antes de co
 
 # Diário
 
+### 2026-12-01 — [casa] — Texto da transportadora: valor da nota com o frete — publicado
+- Áudio do Paulo: o texto pra transportadora saía só com o valor da escada; o cliente paga o transporte pra gente, então a nota tem que ser escada + frete (ex.: 4.000 + 1.000 = 5.000).
+- `freightQuoteText.ts` (`getInvoiceValue`): não desconta mais o frete; "Valor da nota fiscal" = valor da venda com desconto, frete incluído. Vale em Meus Contratos (botão Frete) e na Tabela de Entregas. Regra anotada no `CLAUDE.md`.
+- Testado: base 5.000 com frete 1.000 → nota 5.000 (vite-node + assert); `tsc` 0 erros. Textos que já foram editados à mão e salvos (`freightQuoteText`) não mudam: apagar/editar o valor neles. Publicado com o "pode subir". Acompanhar: não reconferido nesta entrada.
+
 ### 2026-12-01 — [casa] — Visitas: localizar endereço, ponto de partida e distâncias; Tabela de Entregas: filtro de datas — publicado
 - Áudios do Paulo (01/12): (1) a distância das visitas "não funciona"; (2) poder escolher de onde sai (ex.: a instalação do dia) e ver qual visita fica mais perto, ou partir de uma das visitas; (3) na Tabela de Entregas, filtro de datas pra imprimir só um período (opcional, resto fica igual).
 - **Causa do (1):** a Nova Visita salvava latitude/longitude do centro de SP (-23,5505 / -46,6333) quando ninguém digitava a coordenada (o ViaCEP só dá o endereço). Todas as visitas ficavam no mesmo ponto e a rota/distância não servia.
