@@ -509,7 +509,9 @@ export default function ProductionQueue() {
                 const STEEL_DENSITY = 7850;
 
                 let pesoAcoKg = 0;
-                const laserCost = estimateLaserCutCost({ steps: stepsNum, treadDepthCm: treadNum, stepHeightCm: heightNum > 0 ? heightNum : 19, widthCm: widthNum, treadMaterial: getProp(pcd, 'treadMaterial') });
+                // Com orçamento do Jefferson salvo (Conferência do Laser), vale o valor dele; senão, a estimativa do site
+                const jeffersonTotal = Number((item.originalData as any)?.jeffersonQuote?.total) || 0;
+                const laserCost = jeffersonTotal > 0 ? jeffersonTotal : estimateLaserCutCost({ steps: stepsNum, treadDepthCm: treadNum, stepHeightCm: heightNum > 0 ? heightNum : 19, widthCm: widthNum, treadMaterial: getProp(pcd, 'treadMaterial') });
 
                 const landingsList = getProp(pcd, 'landings') || getProp(pcd, 'patamares');
                 if (landingsList && Array.isArray(landingsList)) {
@@ -1687,7 +1689,15 @@ export default function ProductionQueue() {
                                                                                     <table className="w-full text-sm text-left">
                                                                                         <tbody className="divide-y divide-gray-100 dark:divide-gray-700">
                                                                                             <tr className="bg-gray-50 dark:bg-gray-800/50">
-                                                                                                <td className="px-4 py-2 text-gray-600 dark:text-gray-400">Custos Base Calculadora (Aço, Tubos, Impostos)</td>
+                                                                                                <td className="px-4 py-2 text-gray-600 dark:text-gray-400">
+                                                                                                    Custos Base Calculadora (Aço, Tubos, Impostos)
+                                                                                                    {item.originalData?.jeffersonQuote?.total > 0 && (
+                                                                                                        <div className="text-xs text-green-700 dark:text-green-400 font-bold">
+                                                                                                            Corte a laser pelo orçamento do Jefferson: {formatCurrencyBRL(item.originalData.jeffersonQuote.total)}
+                                                                                                            {item.originalData.jeffersonQuote.imageUrl && <a href={item.originalData.jeffersonQuote.imageUrl} target="_blank" rel="noreferrer" className="ml-2 underline text-blue-600 font-normal">ver orçamento</a>}
+                                                                                                        </div>
+                                                                                                    )}
+                                                                                                </td>
                                                                                                 <td className="px-4 py-2 text-right font-medium text-gray-800 dark:text-gray-200 whitespace-nowrap">
                                                                                                     {(() => {
                                                                                                         const val = item.baseStairCost !== undefined ? item.baseStairCost : (() => {
