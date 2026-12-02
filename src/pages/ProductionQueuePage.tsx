@@ -145,6 +145,39 @@ export function PaymentDateInput({ value, onSave }: { value: string; onSave: (da
     );
 }
 
+// Campo "E-mail (Para alertas)": mostra o e-mail salvo mesmo que ele chegue depois (antes usava defaultValue,
+// que só lia na 1ª vez e ficava vazio), salva ao sair do campo ou no Enter e mostra "✓ salvo".
+export function ClientEmailInput({ value, onSave }: { value: string; onSave: (email: string) => Promise<boolean | void> | boolean | void }) {
+    const [text, setText] = useState(value);
+    const [focused, setFocused] = useState(false);
+    const [status, setStatus] = useState<'' | 'saving' | 'saved' | 'error'>('');
+    useEffect(() => { if (!focused) setText(value); }, [value, focused]);
+    const save = async () => {
+        const email = text.trim();
+        if (email === value.trim()) return;
+        setStatus('saving');
+        const ok = await onSave(email);
+        if (ok === false) { setStatus('error'); return; }
+        setStatus('saved');
+        setTimeout(() => setStatus(''), 2500);
+    };
+    return (
+        <div className="flex items-center gap-1">
+            <input
+                type="email"
+                placeholder="E-mail (Para alertas)"
+                value={text}
+                onChange={(e) => setText(e.target.value)}
+                onFocus={() => setFocused(true)}
+                onBlur={() => { setFocused(false); save(); }}
+                onKeyDown={(e) => { if (e.key === 'Enter') (e.target as HTMLInputElement).blur(); }}
+                className="w-full max-w-[200px] bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded px-2 py-1 outline-none focus:border-highlight focus:ring-1 focus:ring-highlight text-gray-700 dark:text-gray-200"
+            />
+            {status && <span className={`text-[10px] font-bold ${status === 'saved' ? 'text-green-600' : status === 'error' ? 'text-red-600' : 'text-gray-400'}`}>{status === 'saved' ? '✓ salvo' : status === 'error' ? 'erro ao salvar' : '...'}</span>}
+        </div>
+    );
+}
+
 export default function ProductionQueue() {
     const [items, setItems] = useState<DashboardItem[]>([]);
     const [timeFilter, setTimeFilter] = useState<'all' | 'month' | 'week' | 'custom'>('all');
@@ -231,6 +264,12 @@ export default function ProductionQueue() {
                         parsed = inner;
                     }
                     if (!parsed || typeof parsed !== 'object') parsed = {};
+
+                    // E-mail do cliente: o digitado aqui (fila) > o salvo no contrato por aqui > o do Gerar Contrato
+                    if (!q.originalData.clientEmail) {
+                        const contractEmail = contractData.clientEmail || parsed?.userData?.email || parsed?.email;
+                        if (contractEmail) q.originalData.clientEmail = String(contractEmail).trim();
+                    }
 
                     if (contractData.treadDepth && !parsed.treadDepth && !parsed.pisante) parsed.treadDepth = contractData.treadDepth;
                     if (contractData.stepHeight && !parsed.stepHeight && !parsed.altura) parsed.stepHeight = contractData.stepHeight;
@@ -1025,6 +1064,10 @@ export default function ProductionQueue() {
                         await updateDoc(doc(db, 'contracts', item.originalData.contractId), { customAddress: value });
                     } else if (field === 'clientName') {
                         await updateDoc(doc(db, 'contracts', item.originalData.contractId), { clientName: value });
+                    } else if (field === 'clientEmail') {
+                        // Guarda também no contrato, pra não sumir se o pedido da fila for recriado
+                        await updateDoc(doc(db, 'contracts', item.originalData.contractId), { clientEmail: value })
+                            .catch(e => console.warn('Contrato não encontrado para salvar o e-mail.', e));
                     }
                 }
             } else if (item.source === 'contract') {
@@ -1034,8 +1077,10 @@ export default function ProductionQueue() {
                     await updateDoc(doc(db, 'contracts', item.id), { clientName: value });
                 }
             }
+            return true;
         } catch (error) {
             handleFirestoreError(error, OperationType.UPDATE, `sync_${field}`);
+            return false;
         }
     };
 
@@ -1276,12 +1321,9 @@ export default function ProductionQueue() {
                                                                 )}
                                                                 {item.source === 'queue' && (
                                                                     <div className="mt-2 text-[10px]">
-                                                                        <input
-                                                                            type="email"
-                                                                            placeholder="E-mail (Para alertas)"
-                                                                            defaultValue={item.originalData?.clientEmail || item.originalData?.userData?.email || ''}
-                                                                            onBlur={(e) => handleUpdateField(item, 'clientEmail', e.target.value)}
-                                                                            className="w-full max-w-[200px] bg-white dark:bg-gray-700 border border-gray-300 dark:border-gray-600 rounded px-2 py-1 outline-none focus:border-highlight focus:ring-1 focus:ring-highlight text-gray-700 dark:text-gray-200"
+                                                                        <ClientEmailInput
+                                                                            value={item.originalData?.clientEmail || item.originalData?.userData?.email || ''}
+                                                                            onSave={(v) => handleUpdateField(item, 'clientEmail', v)}
                                                                         />
                                                                     </div>
                                                                 )}
