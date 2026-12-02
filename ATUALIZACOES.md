@@ -4,6 +4,15 @@ Registro do que cada máquina (empresa / casa) mudou no projeto. Ler antes de co
 
 # Diário
 
+### 2026-12-02 — [empresa] — Controle de Contratos: e-mail do cliente não aparecia / não salvava (mesmo branch `pago-em-digitar`)
+- **Pergunta do usuário:** o "E-mail (Para alertas)" não está salvando ou não está mostrando.
+- **Causas:** (1) o e-mail digitado no Gerar Contrato fica só dentro do contrato (`userData.email`) e nunca ia pro pedido da Fila, então o campo aparecia vazio pra quase todo mundo (só quem teve o e-mail digitado direto ali, como a Juliana, mostrava); (2) o campo usava `defaultValue`, que só lê o valor na 1ª vez: se os dados chegassem depois, ficava vazio; (3) só salvava ao clicar fora (Enter não fazia nada) e erro de salvamento era engolido sem aviso.
+- **O que mudou** (`src/pages/ProductionQueuePage.tsx`): o campo mostra o e-mail da Fila, senão o do contrato (`clientEmail` ou `userData.email` do Gerar Contrato); componente `ClientEmailInput` acompanha o valor salvo, salva ao sair do campo ou no Enter e mostra "✓ salvo" ou "erro ao salvar". Salvar grava na Fila e também `clientEmail` no contrato. O e-mail automático de troca de etapa passa a usar esse mesmo e-mail.
+- **Testado local:** e-mail que chega depois aparece no campo; Enter salva e mostra "✓ salvo"; falha mostra "erro ao salvar"; `tsc` e build ok. Não testado logado.
+- **Atenção:** com isso o aviso de troca de etapa ("Deseja enviar um e-mail...?") vai aparecer pra mais clientes (os que têm e-mail no contrato). Ele sempre pergunta antes de mandar.
+- **Acompanhar:** não conferido (navegador do app deslogado).
+- **Pendente:** "pode subir" (junto com o Pago em).
+
 ### 2026-12-02 — [empresa] — Controle de Contratos: "Pago em" não salvava digitando (branch `pago-em-digitar`, esperando "pode subir")
 - **Vídeo da Sofia (02/12):** no Controle de Contratos ela pôs o "Pago em" de alguns clientes e não salvou (no vídeo Beatriz 03/11 e Rogério 30/11 têm data; Felipe Del Rio Jantke e Jorge Luis Sergio ficaram dd/mm/aaaa).
 - **Causa:** o campo era preso ao valor salvo e, desde a correção de 26/11, ignora ano < 2000. Digitando pelo teclado, no 1º número do ano o campo manda 0002-12-02 → ignorado → o React volta o campo pro valor salvo (vazio) e apaga o que ela digitou. Só escolhendo no calendário funcionava.
