@@ -4,6 +4,11 @@ Registro do que cada máquina (empresa / casa) mudou no projeto. Ler antes de co
 
 # Diário
 
+### 2026-12-02 — [empresa] — Publicado: Pago em digitando + e-mail do cliente no Controle de Contratos
+- Usuário falou "pode subir": branch `pago-em-digitar` juntado no `main` e publicado (detalhes nas duas entradas abaixo). Branch apagado.
+- **Acompanhar:** não conferido (navegador do app deslogado); última conferência em 26/11 (reserva): Hilton/Paulo sem data, Bergamo Entregue.
+- **Pendente:** Sofia digitar de novo o Pago em dos que ficaram vazios (Felipe Del Rio Jantke, Jorge Luis Sergio e outros) e conferir os e-mails no Controle de Contratos.
+
 ### 2026-12-02 — [empresa] — Controle de Contratos: e-mail do cliente não aparecia / não salvava (mesmo branch `pago-em-digitar`)
 - **Pergunta do usuário:** o "E-mail (Para alertas)" não está salvando ou não está mostrando.
 - **Causas:** (1) o e-mail digitado no Gerar Contrato fica só dentro do contrato (`userData.email`) e nunca ia pro pedido da Fila, então o campo aparecia vazio pra quase todo mundo (só quem teve o e-mail digitado direto ali, como a Juliana, mostrava); (2) o campo usava `defaultValue`, que só lê o valor na 1ª vez: se os dados chegassem depois, ficava vazio; (3) só salvava ao clicar fora (Enter não fazia nada) e erro de salvamento era engolido sem aviso.

@@ -64,7 +64,7 @@ Não cobrar o usuário. **Toda vez que for escrever no Diário**, abrir o site l
 - [ ] Marcar como Entregue/Concluído um contrato já entregue de verdade e ver se muda nas 3 telas (Controle de Contratos, Meus Contratos e Tabela de Entregas).
 
 ## Decisões / informações do usuário
-- [ ] **Falar "pode subir"** pro branch `pago-em-digitar` (Pago em do Controle de Contratos não salvava digitando + e-mail do cliente não aparecia/salvava); depois a Sofia digitar de novo os Pago em que ficaram vazios.
+- [ ] Sofia digitar de novo o **Pago em** dos clientes que ficaram vazios no Controle de Contratos (antes de 02/12 só salvava pelo calendário) e conferir se os e-mails dos clientes aparecem.
 - [ ] Testar no site o **Mapa** da Tabela de Entregas (divisa dos estados, Ver a rua) e o aviso "📍 Até X km" na coluna Localização (raio no campo "Perto até __ km" do lado do botão Mapa). Usuário relatou em 24/11 que não estava conseguindo logar.
 - [ ] Decidir se, em Meus Contratos, voltar um contrato de Entregue pra Produção também deve reabrir ele no Controle de Contratos (hoje não reabre).
 - [ ] Contratos salvos antes de 19/11 com barra lateral continuam com o valor antigo: gerar de novo se precisar.
