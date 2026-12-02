@@ -4,6 +4,12 @@ Registro do que cada máquina (empresa / casa) mudou no projeto. Ler antes de co
 
 # Diário
 
+### 2026-12-02 — [empresa] — Conferência do Laser no menu de Contratos (branch `menu-conferencia`, ainda NÃO publicado)
+- **Pedido:** a Conferência (orçamento/nota do Jefferson) estava escondida dentro de Compras.
+- **O que mudou** (`src/components/Layout.tsx`): item "Conferência do Laser" no menu lateral, seção Contratos, logo abaixo de Controle de Contratos (vai pra `/compras/conferencia`; o card em Compras continua). Ícone novo `check`.
+- **Testado local:** item aparece no menu no lugar certo.
+- **Pendente:** usuário aprovar ("pode subir").
+
 ### 2026-12-02 — [empresa] — Publicado: orçamento do Jefferson na Conferência do Laser
 - Usuário falou "pode subir": branch `orcamento-jefferson` juntado no `main` e publicado (detalhes na entrada abaixo). Branch apagado.
 - **Acompanhar:** não conferido (navegador do app deslogado).
