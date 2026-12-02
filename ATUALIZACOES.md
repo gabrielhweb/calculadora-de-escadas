@@ -4,6 +4,15 @@ Registro do que cada máquina (empresa / casa) mudou no projeto. Ler antes de co
 
 # Diário
 
+### 2026-12-02 — [empresa] — Controle de Contratos: "Pago em" não salvava digitando (branch `pago-em-digitar`, esperando "pode subir")
+- **Vídeo da Sofia (02/12):** no Controle de Contratos ela pôs o "Pago em" de alguns clientes e não salvou (no vídeo Beatriz 03/11 e Rogério 30/11 têm data; Felipe Del Rio Jantke e Jorge Luis Sergio ficaram dd/mm/aaaa).
+- **Causa:** o campo era preso ao valor salvo e, desde a correção de 26/11, ignora ano < 2000. Digitando pelo teclado, no 1º número do ano o campo manda 0002-12-02 → ignorado → o React volta o campo pro valor salvo (vazio) e apaga o que ela digitou. Só escolhendo no calendário funcionava.
+- **Recuperar:** não tem o que recuperar: essas datas nunca chegaram no banco (a função saía antes de salvar) e o sistema não guarda histórico de pagamento em outro lugar. Precisa digitar de novo depois de publicar.
+- **O que mudou:** `PaymentDateInput` em `src/pages/ProductionQueuePage.tsx` guarda o que está sendo digitado e só salva com a data completa (ano ≥ 2000); data pela metade volta pra salva ao sair do campo; limpar continua pelo ×.
+- **Testado local:** digitando 0 2 1 2 2 0 2 6 no teclado → salva uma vez só 2026-12-02 (antes do ano completo não salva nada); `tsc` e build ok. Não testado logado.
+- **Acompanhar:** não conferido (navegador do app deslogado no site).
+- **Pendente:** "pode subir"; depois a Sofia digitar de novo o Pago em dos que ficaram vazios.
+
 ### 2026-12-01 — [casa] — Ficha de produção da frontal: "furos idênticos ao corpo da escada" e furos em negrito — publicado
 - Pedido do usuário (áudio + modelo do Felipe Del Rio Jantke): na fixação frontal, trocar "FUROS NOS DOIS LADOS" por **"FUROS IDÊNTICOS AO CORPO DA ESCADA"** (com marca-texto amarelo), furos em negrito e 2 furos no pisante.
 - `src/utils/productionPdfGenerator.ts`: texto novo com fundo amarelo (fonte 11 no vazado pra não encostar no "QUANTIDADE DE DEGRAUS"); nas duas vigas, cada furo virou um par em negrito (o do desenho + outro 8 mm antes, subindo a viga); no pisante liso, 2 furos em negrito perto das abas do U (o vazado já tem furos no desenho). Lateral esquerda/direita não muda.
