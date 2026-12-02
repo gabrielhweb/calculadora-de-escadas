@@ -4,6 +4,12 @@ Registro do que cada máquina (empresa / casa) mudou no projeto. Ler antes de co
 
 # Diário
 
+### 2026-12-02 — [empresa] — Ângulo do outro lado no desenho do orçamento (branch `angulo-dois-lados`, ainda NÃO publicado)
+- **Pedido:** mostrar os dois lados do ângulo (ex.: 51° de um lado, 129° do outro).
+- **O que mudou** (`src/components/StaircaseVisualizer.tsx`): além do arco vermelho (ângulo com o chão na frente), um arco azul do lado de trás com 180° − ângulo. Normal e espelhada.
+- **Testado local:** 19,3 × 24 cm → 38,8° e 141,2° (soma 180°). Não testado logado nem no PDF.
+- **Pendente:** usuário aprovar ("pode subir").
+
 ### 2026-12-02 — [empresa] — Publicado: ângulo da escada no desenho do orçamento
 - Usuário falou "pode subir": branch `angulo-escada` juntado no `main` e publicado (detalhes na entrada abaixo). Branch apagado.
 - **Acompanhar:** não conferido (navegador do app deslogado).

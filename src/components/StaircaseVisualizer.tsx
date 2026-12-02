@@ -1295,13 +1295,22 @@ const StaircaseVisualizer: React.FC<StaircaseVisualizerProps> = ({
                 const arcEndY = floorY - Math.sin(a) * R;
                 const lx = x0 + dir * Math.cos(a / 2) * (R + 42);
                 const ly = floorY - Math.sin(a / 2) * (R + 42);
-                const label = `${deg.toFixed(1).replace('.', ',')}°`;
+                const fmt = (v: number) => `${v.toFixed(1).replace('.', ',')}°`;
+                const label = fmt(deg);
+                // Lado de trás: o ângulo que sobra até 180° (ex.: 51° de um lado, 129° do outro)
+                const back = (a + Math.PI) / 2;
+                const backEndX = x0 - dir * R;
+                const blx = x0 + dir * Math.cos(back) * (R + 42);
+                const bly = floorY - Math.sin(back) * (R + 42);
                 return (
                     <g>
                         <line x1={x0} y1={floorY} x2={ex} y2={ey} stroke="#dc2626" strokeWidth="2" strokeDasharray="8 5" />
                         <path d={`M ${arcStartX} ${floorY} A ${R} ${R} 0 0 ${isMirrored ? 1 : 0} ${arcEndX} ${arcEndY}`} fill="none" stroke="#dc2626" strokeWidth="3" />
+                        <path d={`M ${arcEndX} ${arcEndY} A ${R} ${R} 0 0 ${isMirrored ? 1 : 0} ${backEndX} ${floorY}`} fill="none" stroke="#2563eb" strokeWidth="3" />
                         <rect x={lx - 38} y={ly - 16} width={76} height={30} rx={6} fill="#ffffff" stroke="#dc2626" strokeWidth="2" />
                         <text x={lx} y={ly + 6} fill="#dc2626" fontSize="20" fontWeight="bold" textAnchor="middle">{label}</text>
+                        <rect x={blx - 42} y={bly - 16} width={84} height={30} rx={6} fill="#ffffff" stroke="#2563eb" strokeWidth="2" />
+                        <text x={blx} y={bly + 6} fill="#2563eb" fontSize="20" fontWeight="bold" textAnchor="middle">{fmt(180 - deg)}</text>
                     </g>
                 );
             })()}
