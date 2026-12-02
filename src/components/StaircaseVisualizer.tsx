@@ -1280,6 +1280,32 @@ const StaircaseVisualizer: React.FC<StaircaseVisualizerProps> = ({
                 </g>
             )}
 
+            {/* Ângulo de inclinação no canto de baixo (altura do degrau / profundidade), igual ao transferidor do SketchUp */}
+            {option.steps > 0 && drawTreadDepth > 0 && option.stepHeight > 0 && (() => {
+                const a = Math.atan2(option.stepHeight, drawTreadDepth);
+                const deg = (a * 180) / Math.PI;
+                const x0 = isMirrored ? (margin + drawTotalLength) : margin;
+                const dir = isMirrored ? -1 : 1;
+                const R = 70;
+                const guideLen = Math.hypot(drawTreadDepth, option.stepHeight) * Math.min(3, option.steps);
+                const ex = x0 + dir * Math.cos(a) * guideLen;
+                const ey = floorY - Math.sin(a) * guideLen;
+                const arcStartX = x0 + dir * R;
+                const arcEndX = x0 + dir * Math.cos(a) * R;
+                const arcEndY = floorY - Math.sin(a) * R;
+                const lx = x0 + dir * Math.cos(a / 2) * (R + 42);
+                const ly = floorY - Math.sin(a / 2) * (R + 42);
+                const label = `${deg.toFixed(1).replace('.', ',')}°`;
+                return (
+                    <g>
+                        <line x1={x0} y1={floorY} x2={ex} y2={ey} stroke="#dc2626" strokeWidth="2" strokeDasharray="8 5" />
+                        <path d={`M ${arcStartX} ${floorY} A ${R} ${R} 0 0 ${isMirrored ? 1 : 0} ${arcEndX} ${arcEndY}`} fill="none" stroke="#dc2626" strokeWidth="3" />
+                        <rect x={lx - 38} y={ly - 16} width={76} height={30} rx={6} fill="#ffffff" stroke="#dc2626" strokeWidth="2" />
+                        <text x={lx} y={ly + 6} fill="#dc2626" fontSize="20" fontWeight="bold" textAnchor="middle">{label}</text>
+                    </g>
+                );
+            })()}
+
             <g>
                 <line x1={margin} y1={floorY + 80} x2={drawStairEndX} y2={floorY + 80} stroke="#333" strokeWidth="3" markerEnd="url(#arrowGray)" markerStart="url(#arrowGray)" />
                 <text x={(margin + drawStairEndX)/2} y={floorY + 75} fill="#333" fontSize="20" fontWeight="bold" textAnchor="middle">Comp. Total: {(drawTotalLength/100).toFixed(2)}m</text>
