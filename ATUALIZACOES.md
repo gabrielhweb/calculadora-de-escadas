@@ -4,6 +4,11 @@ Registro do que cada máquina (empresa / casa) mudou no projeto. Ler antes de co
 
 # Diário
 
+### 2026-12-02 — [empresa] — Publicado: etapas de Transportadora no Controle de Contratos
+- Usuário falou "pode subir": branch `etapa-coleta` juntado no `main` e publicado ("Soldagem concluída (Transportadora)" e "Coleta transportadora confirmada", detalhes nas duas entradas abaixo). Branch apagado.
+- **Acompanhar:** não conferido (navegador do app deslogado).
+- **Pendente:** Sofia conferir o texto do e-mail da Coleta (veio cortado no WhatsApp, completado com o de Concluído).
+
 ### 2026-12-02 — [empresa] — Nova etapa "Soldagem concluída — finalização da escada (Transportadora)" (mesmo branch `etapa-coleta`, ainda NÃO publicado)
 - **Pedido (Sofia):** versão da "Soldagem concluída" pra quem recebe por transportadora.
 - **O que mudou:** `BoardStage` ganhou `'pronta_transp'`; etapa nova (cor âmbar) logo depois da "Soldagem concluída" em `ProductionQueuePage.tsx`, com o e-mail que a Sofia mandou (últimos ajustes pra coleta da transportadora; vamos combinar os detalhes e mandar os vídeos do teste).
