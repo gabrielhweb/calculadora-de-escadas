@@ -4,6 +4,12 @@ Registro do que cada máquina (empresa / casa) mudou no projeto. Ler antes de co
 
 # Diário
 
+### 2026-12-02 — [empresa] — Ângulo da escada no desenho do orçamento (branch `angulo-escada`, ainda NÃO publicado)
+- **Pedido (Sofia):** mostrar no canto do desenho do orçamento o ângulo da escada, como o transferidor do SketchUp.
+- **O que mudou** (`src/components/StaircaseVisualizer.tsx`, vista Lateral 2D): no canto de baixo da escada aparece um arco vermelho com o ângulo (ex.: "63,9°") e uma linha tracejada na inclinação. Conta: ângulo = arco-tangente(altura do degrau ÷ profundidade do degrau). Funciona com a escada normal e espelhada. Como o PDF do orçamento tira foto desse desenho, o ângulo sai no PDF também.
+- **Testado local:** desenho renderizado nos dois sentidos, ângulo certo pra 22,5 × 11 cm (63,9°). Não testado logado nem gerando o PDF de verdade.
+- **Pendente:** usuário aprovar ("pode subir") pra juntar no `main`.
+
 ### 2026-12-02 — [empresa] — Publicado: Pago em digitando + e-mail do cliente no Controle de Contratos
 - Usuário falou "pode subir": branch `pago-em-digitar` juntado no `main` e publicado (detalhes nas duas entradas abaixo). Branch apagado.
 - **Acompanhar:** não conferido (navegador do app deslogado); última conferência em 26/11 (reserva): Hilton/Paulo sem data, Bergamo Entregue.
