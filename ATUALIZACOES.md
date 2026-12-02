@@ -4,6 +4,13 @@ Registro do que cada máquina (empresa / casa) mudou no projeto. Ler antes de co
 
 # Diário
 
+### 2026-12-02 — [empresa] — Nova etapa "Coleta transportadora confirmada" no Controle de Contratos (branch `etapa-coleta`, ainda NÃO publicado)
+- **Pedido (Sofia):** etapa igual à "Instalação confirmada", pra quem recebe por transportadora, com e-mail próprio e a foto dos cuidados.
+- **O que mudou:** `src/types.ts` (`BoardStage` ganhou `'coleta'`) e `src/pages/ProductionQueuePage.tsx`: etapa nova (cor índigo) entre "Instalação confirmada" e "Concluído"; ao mover pra ela, pergunta se manda o e-mail: coleta concluída/a caminho + 1. Orientações para instalação (vídeos de teste e passo a passo, profissional qualificado) + 2–5 os mesmos cuidados do e-mail de Concluído + link da imagem `public/cuidados-com-sua-escada.png`.
+- **Atenção:** o texto da Sofia veio cortado no WhatsApp ("Ler mais") e o áudio não deu pra ouvir; o fim do item 1 e os itens 2–5 foram completados com o e-mail de Concluído. Conferir com ela.
+- **Testado:** `tsc` ok. Não testado logado (tela exige login).
+- **Pendente:** usuário conferir o texto e aprovar ("pode subir").
+
 ### 2026-12-02 — [empresa] — Publicado: ângulo dos dois lados no desenho do orçamento
 - Usuário falou "pode subir": branch `angulo-dois-lados` juntado no `main` e publicado. Branch apagado.
 - **Acompanhar:** não conferido (navegador do app deslogado).
