@@ -4,6 +4,11 @@ Registro do que cada máquina (empresa / casa) mudou no projeto. Ler antes de co
 
 # Diário
 
+### 2026-12-02 — [empresa] — Publicado: orçamento do Jefferson na Conferência do Laser
+- Usuário falou "pode subir": branch `orcamento-jefferson` juntado no `main` e publicado (detalhes na entrada abaixo). Branch apagado.
+- **Acompanhar:** não conferido (navegador do app deslogado).
+- **Pendente:** Sofia testar subindo um orçamento do Jefferson (Compras → Conferência do Laser) e ver o custo mudar no Controle de Contratos.
+
 ### 2026-12-02 — [empresa] — Orçamento do Jefferson na Conferência do Laser (branch `orcamento-jefferson`, ainda NÃO publicado)
 - **Pedido (áudio da Sofia, transcrito pelo Gemini com autorização do usuário):** subir a imagem do orçamento do Jefferson por cliente, o site guardar, comparar com a conta do site, trocar o custo da escada sozinho e depois conferir o boleto contra o orçamento.
 - **O que mudou:**
