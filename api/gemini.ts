@@ -150,6 +150,25 @@ Datas em AAAA-MM-DD. Números com ponto decimal.`;
     return json;
 };
 
+// Orçamento do Jefferson (planilha em imagem: nome do cliente, TOTAL e as chapas com medida, espessura, valor unitário e quantidade)
+export const readJeffersonQuote = async (apiKey: string, fileBase64: string, mimeType: string) => {
+    const ai = new GoogleGenAI({ apiKey });
+    const prompt = `Esta é a imagem de um orçamento de chapas de aço cortadas a laser para uma escada.
+Responda SOMENTE um JSON, sem texto em volta, neste formato:
+{ "clientName": "WAGNER FUIM", "total": 1285.10,
+  "items": [ { "lengthMm": 3129, "widthMm": 280, "thicknessMm": 3.0, "unitPrice": 293.80, "qty": 2, "total": 587.60 } ] }
+Regras: DIMENSÕES são as duas medidas em mm. "3,00 mm" é a espessura 3.0. Valores em reais com ponto decimal (R$ 1.285,10 vira 1285.10).
+total de cada item é o SUB-TOTAL. Se tiver mais de um orçamento na imagem, junte todos os itens e some o total.`;
+    const result: any = await ai.models.generateContent({
+        model: "gemini-2.5-flash",
+        contents: [{ role: 'user', parts: [{ inlineData: { mimeType, data: fileBase64 } }, { text: prompt }] }],
+        config: { responseMimeType: 'application/json', thinkingConfig: { thinkingBudget: 0 } },
+    });
+    const json = JSON.parse(String(result.text || '').match(/\{[\s\S]*\}/)?.[0] || '{}');
+    if (!Array.isArray(json.items) || json.items.length === 0) throw new Error('Não achei itens no orçamento');
+    return json;
+};
+
 export default async function handler(req: any, res: any) {
     if (req.method !== 'POST') {
         return res.status(405).json({ error: 'Method Not Allowed' });
@@ -165,6 +184,17 @@ export default async function handler(req: any, res: any) {
         } catch (e: any) {
             console.warn('Leitura da nota falhou:', String(e?.message || e).slice(0, 300));
             return res.status(500).json({ error: 'Não consegui ler a nota. Tente de novo ou mande o PDF original.' });
+        }
+    }
+
+    if (req.body?.quoteBase64) {
+        const apiKey = process.env.API_KEY;
+        if (!apiKey) return res.status(500).json({ error: 'Erro de configuração: Chave de API inválida.' });
+        try {
+            return res.status(200).json(await readJeffersonQuote(apiKey, req.body.quoteBase64, req.body.mimeType || 'image/png'));
+        } catch (e: any) {
+            console.warn('Leitura do orçamento falhou:', String(e?.message || e).slice(0, 300));
+            return res.status(500).json({ error: 'Não consegui ler o orçamento. Tente de novo com uma imagem mais nítida.' });
         }
     }
 

@@ -4,6 +4,16 @@ Registro do que cada máquina (empresa / casa) mudou no projeto. Ler antes de co
 
 # Diário
 
+### 2026-12-02 — [empresa] — Orçamento do Jefferson na Conferência do Laser (branch `orcamento-jefferson`, ainda NÃO publicado)
+- **Pedido (áudio da Sofia, transcrito pelo Gemini com autorização do usuário):** subir a imagem do orçamento do Jefferson por cliente, o site guardar, comparar com a conta do site, trocar o custo da escada sozinho e depois conferir o boleto contra o orçamento.
+- **O que mudou:**
+  - `api/gemini.ts`: `readJeffersonQuote` (campo `quoteBase64`) lê cliente, TOTAL e as chapas da planilha do Jefferson. Testado com os orçamentos do Wagner Fuim (R$ 1.285,10) e Jair José (R$ 1.263,05): leu tudo certo.
+  - `src/pages/Purchases/LaserInvoiceCheck.tsx`: parte "1. Orçamento do Jefferson": sobe a imagem, escolhe o cliente (acha pelo nome), mostra peça por peça orçamento × site; se vier mais caro que o site (> R$ 30) fica vermelho e o botão vira "Usar o valor do orçamento mesmo assim". Salvar guarda a imagem no Firebase Storage, o orçamento em `settings/conferencia_jefferson.orcamentos` e `jeffersonQuote` no pedido da Fila. Na parte "2. Nota fiscal", cada escada mostra orçamento × nota, e as parcelas (boletos) são comparadas com a soma dos orçamentos (avisa peças fora das escadas, tipo cantoneira).
+  - `src/pages/ProductionQueuePage.tsx`: com `jeffersonQuote.total`, o custo do corte a laser usa esse valor no lugar da estimativa; nos custos aparece "Corte a laser pelo orçamento do Jefferson: R$ X · ver orçamento".
+- **Conferido com as notas de exemplo:** NF 19773 (Wagner/Jair) bate com os orçamentos peça por peça; os boletos somam R$ 2.847,75 contra R$ 2.548,15 dos orçamentos por causa de 80 cantoneiras (R$ 300) que não estavam no orçamento.
+- **Testado:** `tsc` e build ok; leitura da IA testada direto. Tela não testada logada (Conferência exige login).
+- **Pendente:** usuário aprovar ("pode subir"); Sofia testar subindo um orçamento.
+
 ### 2026-12-02 — [empresa] — Publicado: etapas de Transportadora no Controle de Contratos
 - Usuário falou "pode subir": branch `etapa-coleta` juntado no `main` e publicado ("Soldagem concluída (Transportadora)" e "Coleta transportadora confirmada", detalhes nas duas entradas abaixo). Branch apagado.
 - **Acompanhar:** não conferido (navegador do app deslogado).
