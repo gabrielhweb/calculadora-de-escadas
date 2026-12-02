@@ -116,6 +116,35 @@ const QUICK_COSTS = [
     "Custo alimentação"
 ];
 
+// Campo "Pago em": guarda o que está sendo digitado e só salva data completa (ano >= 2000); limpar é pelo ×.
+// Antes o campo era preso ao valor salvo: ao digitar o 1º número do ano (0002) a data era ignorada
+// e o campo apagava sozinho, então digitar pelo teclado nunca salvava (só o calendário funcionava).
+export function PaymentDateInput({ value, onSave }: { value: string; onSave: (date: string) => void }) {
+    const [text, setText] = useState(value);
+    const [focused, setFocused] = useState(false);
+    useEffect(() => { if (!focused) setText(value); }, [value, focused]);
+    const isComplete = (d: string) => /^\d{4}-\d{2}-\d{2}$/.test(d) && Number(d.slice(0, 4)) >= 2000;
+    return (
+        <input
+            type="date"
+            value={text}
+            onChange={(e) => {
+                const d = e.target.value;
+                setText(d);
+                if (isComplete(d) && d !== value) onSave(d);
+            }}
+            onFocus={() => setFocused(true)}
+            onBlur={() => {
+                setFocused(false);
+                // Data pela metade: volta pra salva (pra limpar tem o ×)
+                if (!isComplete(text)) setText(value);
+            }}
+            title="Dia que o cliente pagou o sinal"
+            className="w-full text-xs bg-transparent border-none p-0 focus:ring-0 text-gray-700 dark:text-gray-300 cursor-pointer"
+        />
+    );
+}
+
 export default function ProductionQueue() {
     const [items, setItems] = useState<DashboardItem[]>([]);
     const [timeFilter, setTimeFilter] = useState<'all' | 'month' | 'week' | 'custom'>('all');
@@ -1299,12 +1328,9 @@ export default function ProductionQueue() {
                                                             <td className="px-4 py-3">
                                                                 {item.source === 'queue' ? (
                                                                     <div className="flex items-center gap-1">
-                                                                        <input
-                                                                            type="date"
+                                                                        <PaymentDateInput
                                                                             value={item.originalData.paymentDate || ''}
-                                                                            onChange={(e) => handleUpdatePaymentDate(item, e.target.value)}
-                                                                            title="Dia que o cliente pagou o sinal"
-                                                                            className="w-full text-xs bg-transparent border-none p-0 focus:ring-0 text-gray-700 dark:text-gray-300 cursor-pointer"
+                                                                            onSave={(d) => handleUpdatePaymentDate(item, d)}
                                                                         />
                                                                         {item.originalData.paymentDate && (
                                                                             <button
