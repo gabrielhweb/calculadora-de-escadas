@@ -16,6 +16,7 @@ const MENU: { title?: string; items: MenuItem[] }[] = [
     { to: '/contrato', label: 'Gerar Contrato', icon: 'filePlus', info: 'Monta o contrato a partir de um orçamento, com os dados do cliente, pagamento e prazo.' },
     { to: '/contratos', label: 'Meus Contratos', icon: 'files', info: 'Lista todos os contratos. Dá pra buscar, baixar contrato e ficha técnica e copiar o texto do frete.' },
     { to: '/fila', label: 'Controle de Contratos', icon: 'list', info: 'Acompanha em que etapa cada contrato está, da produção até a entrega.' },
+    { to: '/compras/conferencia', label: 'Conferência do Laser', icon: 'check', info: 'Orçamento e nota do Jefferson: sobe a imagem, compara com a conta do site, troca o custo da escada e confere os boletos.' },
   ] },
   { title: 'Financeiro', items: [
     { to: '/recibo-pagamento', label: 'Recibo Pagamento', icon: 'cash', info: 'Gera recibo de pagamento (entrada, parcela ou quitação) em PDF.' },
@@ -43,6 +44,7 @@ const ICON_PATHS: Record<string, string> = {
   truck: 'M3 6h11v10H3zM14 9h4l3 3v4h-7M7 18.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3zM17 18.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3z',
   table: 'M4 5h16v14H4zM4 10h16M4 15h16M10 5v14',
   chart: 'M4 20h16M7 16v-4M12 16V8M17 16v-7',
+  check: 'M9 3h6a1 1 0 011 1v1h2a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V7a2 2 0 012-2h2V4a1 1 0 011-1zM8 5h8M9 13l2 2 4-4',
 };
 
 const MenuIcon: React.FC<{ name: string; active: boolean }> = ({ name, active }) => (
