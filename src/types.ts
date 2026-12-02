@@ -177,7 +177,7 @@ export interface SavedContract {
   installationImages?: string[];
 }
 
-export type BoardStage = 'orcamento' | 'contrato' | 'corte' | 'soldagem' | 'pronta' | 'instalacao' | 'concluido';
+export type BoardStage = 'orcamento' | 'contrato' | 'corte' | 'soldagem' | 'pronta' | 'pronta_transp' | 'instalacao' | 'coleta' | 'concluido';
 
 export interface CostSettings {
   steelCostPerStep: number;
