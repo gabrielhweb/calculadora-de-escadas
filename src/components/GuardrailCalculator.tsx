@@ -39,7 +39,7 @@ export default function GuardrailCalculator({ onCalculate }: GuardrailCalculator
             guardrailSide: "left",
             guardrailLength: 100, 
             guardrailHeight: 90, 
-            guardrailPricePerMeter: 50 
+            guardrailPricePerMeter: 55 
         }]);
     };
 
@@ -50,7 +50,7 @@ export default function GuardrailCalculator({ onCalculate }: GuardrailCalculator
             gateSide: "left",
             gateLength: 100, 
             gateHeight: 90, 
-            gatePricePerMeter: 50 
+            gatePricePerMeter: 55 
         }]);
     };
 
@@ -87,7 +87,7 @@ export default function GuardrailCalculator({ onCalculate }: GuardrailCalculator
                 const gFormat = g.guardrailFormat || "normal";
                 const numSides = gFormat === "U" ? 3 : gFormat === "L" ? 2 : 1;
                 const gHeight = g.guardrailHeight !== undefined ? g.guardrailHeight : 90;
-                const gPricePerMeter = g.guardrailPricePerMeter !== undefined ? g.guardrailPricePerMeter : 50;
+                const gPricePerMeter = g.guardrailPricePerMeter !== undefined ? g.guardrailPricePerMeter : 55;
 
                 const calcSegment = (len: number, override?: number) => {
                     if (!len) return 0;
@@ -111,7 +111,7 @@ export default function GuardrailCalculator({ onCalculate }: GuardrailCalculator
             if (g.hasGate) {
                 const gateLength = g.gateLength !== undefined ? g.gateLength : 100;
                 const gateHeight = g.gateHeight !== undefined ? g.gateHeight : 90;
-                const gatePricePerMeter = g.gatePricePerMeter !== undefined ? g.gatePricePerMeter : 50;
+                const gatePricePerMeter = g.gatePricePerMeter !== undefined ? g.gatePricePerMeter : 55;
                 
                 let innerL = gateLength - 6;
                 if (innerL < 0) innerL = 0;

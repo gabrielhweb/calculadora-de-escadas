@@ -442,7 +442,7 @@ const CalculatorForm: React.FC<CalculatorFormProps> = ({ onCalculate, mode = 'st
                 isOptional={true}
                 onUnitChange={setWidthUnit}
                 currentUnit={widthUnit}
-                helperText="Padrão: 70cm"
+                helperText="Padrão: 60cm"
                 tooltip="Largura útil da escada. Padrão comercial é 70cm, mas pode variar conforme necessidade."
             />
             
@@ -1100,7 +1100,7 @@ const CalculatorForm: React.FC<CalculatorFormProps> = ({ onCalculate, mode = 'st
                                                         guardrailLength3: landing.guardrailLength3 || autoLengths.guardrailLength3,
                                                         guardrailHeight: landing.guardrailHeight || 90,
                                                         guardrailFormat: landing.guardrailFormat || 'normal',
-                                                        guardrailPricePerMeter: landing.guardrailPricePerMeter !== undefined ? landing.guardrailPricePerMeter : 50
+                                                        guardrailPricePerMeter: landing.guardrailPricePerMeter !== undefined ? landing.guardrailPricePerMeter : 55
                                                     } : {})
                                                 });
                                             }}
@@ -1125,7 +1125,7 @@ const CalculatorForm: React.FC<CalculatorFormProps> = ({ onCalculate, mode = 'st
                                                     ...(isChecked ? {
                                                         gateLength: landing.gateLength || 100,
                                                         gateHeight: landing.gateHeight || 90,
-                                                        gatePricePerMeter: landing.gatePricePerMeter !== undefined ? landing.gatePricePerMeter : 50
+                                                        gatePricePerMeter: landing.gatePricePerMeter !== undefined ? landing.gatePricePerMeter : 55
                                                     } : {})
                                                 });
                                             }}
@@ -1149,7 +1149,7 @@ const CalculatorForm: React.FC<CalculatorFormProps> = ({ onCalculate, mode = 'st
                                     {landing.hasGate && (() => {
                                         const gateLength = landing.gateLength !== undefined ? landing.gateLength : 100;
                                         const gateHeight = landing.gateHeight !== undefined ? landing.gateHeight : 90;
-                                        const gatePricePerMeter = landing.gatePricePerMeter !== undefined ? landing.gatePricePerMeter : 50;
+                                        const gatePricePerMeter = landing.gatePricePerMeter !== undefined ? landing.gatePricePerMeter : 55;
                                         
                                         let innerL = gateLength - 4;
                                         if (innerL < 0) innerL = 0;
@@ -1316,7 +1316,7 @@ const CalculatorForm: React.FC<CalculatorFormProps> = ({ onCalculate, mode = 'st
                                                 const gFormat = landing.guardrailFormat || "normal";
                                                 const numSides = gFormat === "U" ? 3 : gFormat === "L" ? 2 : 1;
                                                 const gHeight = landing.guardrailHeight !== undefined ? landing.guardrailHeight : 90;
-                                                const gPricePerMeter = landing.guardrailPricePerMeter !== undefined ? landing.guardrailPricePerMeter : 50;
+                                                const gPricePerMeter = landing.guardrailPricePerMeter !== undefined ? landing.guardrailPricePerMeter : 55;
 
                                                 const calcSegment = (len: number, override?: number) => {
                                                     if (!len) return 0;
@@ -1341,7 +1341,7 @@ const CalculatorForm: React.FC<CalculatorFormProps> = ({ onCalculate, mode = 'st
                                             if (landing.hasGate) {
                                                 const gateLength = landing.gateLength !== undefined ? landing.gateLength : 100;
                                                 const gateHeight = landing.gateHeight !== undefined ? landing.gateHeight : 90;
-                                                const gatePricePerMeter = landing.gatePricePerMeter !== undefined ? landing.gatePricePerMeter : 50;
+                                                const gatePricePerMeter = landing.gatePricePerMeter !== undefined ? landing.gatePricePerMeter : 55;
                                                 
                                                 let innerL = gateLength - 4;
                                                 if (innerL < 0) innerL = 0;
@@ -1445,7 +1445,7 @@ const CalculatorForm: React.FC<CalculatorFormProps> = ({ onCalculate, mode = 'st
                         
                         const gateLength = landing.gateLength !== undefined ? landing.gateLength : 100;
                         const gateHeight = landing.gateHeight !== undefined ? landing.gateHeight : 90;
-                        const gatePricePerMeter = landing.gatePricePerMeter !== undefined ? landing.gatePricePerMeter : 50;
+                        const gatePricePerMeter = landing.gatePricePerMeter !== undefined ? landing.gatePricePerMeter : 55;
                         
                         let innerL = gateLength - 6;
                         if (innerL < 0) innerL = 0;

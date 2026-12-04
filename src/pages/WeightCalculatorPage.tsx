@@ -42,7 +42,7 @@ export default function WeightCalculatorPage() {
   };
 
   const handleAddGuardrail = () => {
-    setGuardrails([...guardrails, { id: Date.now().toString(), guardrailFormat: "normal", guardrailLength: 100, guardrailHeight: 90, guardrailPricePerMeter: 50 }]);
+    setGuardrails([...guardrails, { id: Date.now().toString(), guardrailFormat: "normal", guardrailLength: 100, guardrailHeight: 90, guardrailPricePerMeter: 55 }]);
   };
 
   const updateGuardrail = (id: string, updates: any) => {

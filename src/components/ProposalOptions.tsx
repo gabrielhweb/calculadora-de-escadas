@@ -1483,6 +1483,7 @@ const ProposalOptions: React.FC<ProposalOptionsProps> = ({
              onClose={() => setSelectedVisualizerOption(null)} 
              onApplyCorrection={(t, l) => handleApplyCorrection(selectedVisualizerOption.optionNumber, t, l)}
              forcedState={visualizerForcedState}
+             onSteelPriceChange={inputData && setInputData ? (v) => setInputData({ ...inputData, steelPricePerKg: v }) : undefined}
 
              // NOVOS PROPS
              stairDirection={inputData?.stairDirection}

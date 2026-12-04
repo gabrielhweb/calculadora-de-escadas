@@ -89,6 +89,7 @@ export interface CalculatorInput {
   isFixedStair?: boolean; // Opção de Escada Fixa
   handrailSide?: 'left' | 'right' | 'both'; // Lado do corrimão (apenas se hasWheels=true)
   customStepPrice?: number; // Optional manual price per step
+  steelPricePerKg?: number; // R$/kg do aço escolhido no orçamento (caixa da estimativa); vai pro contrato e pra Tabela de Entregas
   customTotalLength?: number; // Optional manual total length
   isAdendo?: boolean; // NOVO: Define se é um orçamento/contrato avulso (adendo)
   hasStairSideBar?: boolean;

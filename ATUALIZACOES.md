@@ -4,6 +4,16 @@ Registro do que cada máquina (empresa / casa) mudou no projeto. Ler antes de co
 
 # Diário
 
+### 2026-12-04 — [casa] — Aumento de 10% no material (chapa, tubos, guarda-corpo/portão) + R$/kg editável no orçamento — publicado
+- Pedido do usuário (áudio da Sofia/Paulo): teve aumento de 10% em tudo; o custo estimado da chapa (kg → R$) na Tabela de Entregas e no orçamento e o preço do guarda-corpo/portão (R$ 50/m pré-fixado) sobem 10%.
+- Chapa (corte a laser): `STEEL_PRICE_PER_KG` 14,24 → **15,66** e xadrez 15,235 → **16,76** (`freightDimensions.ts`; usado no orçamento/3D, Controle de Contratos e Conferência do Laser). Textos de ajuda em `ContractsList.tsx` e `LaserInvoiceCheck.tsx` ("cobra R$ 15,18/kg").
+- Custo do aço por kg 13,80 → **15,18** na Tabela de Entregas (`DeliveriesTable.tsx`, escada e patamares) e na Calculadora de Peso (`WeightCalculator.tsx`).
+- Tubos (custo do guarda-corpo/portão por metro linear) R$ 10 → **R$ 11** na Tabela de Entregas e na Fila (`ProductionQueuePage.tsx`).
+- Guarda-corpo/portão: preço padrão por metro R$ 50 → **R$ 55** (`CalculatorForm.tsx`, `GuardrailCalculator.tsx`, `GuardrailEditor.tsx`, `Contract.tsx`, `WeightCalculatorPage.tsx`). Guarda-corpo já salvo com preço por metro gravado continua com o valor antigo.
+- **Preço do kg editável no orçamento** (áudios da Sofia/Paulo): na caixa "Estimativa preliminar" do visualizador 2D/3D tem o campo **Preço do kg (aço)**, já preenchido com R$ 15,18 (o kg da nota do Jefferson, +10%). Mudando, a Matéria-prima aprox. recalcula e o valor fica salvo no orçamento (`steelPricePerKg` no `inputData`) e vai junto pro contrato; a **Tabela de Entregas** usa esse R$/kg no custo do aço da escada e dos patamares (`steelKgPrice` em `freightDimensions.ts`); contrato sem o campo usa 15,18. Patamar entra na mesma conta (peso do patamar × R$/kg). Testado no localhost (15,18 → 20 → 16,5, fecha e abre de novo e continua); a Tabela de Entregas não deu pra testar (login não funciona no localhost).
+- Calculadora: dica da Largura dizia "Padrão: 70cm", agora "Padrão: 60cm".
+- Não mexido: Preço/Degrau (já foi pra R$ 515 hoje) e o Preço/Peso Base do patamar (R$ 29/kg) — perguntar se também sobem. `CLAUDE.md` atualizado com os R$/kg novos. `tsc` 0 erros.
+
 ### 2026-12-04 — [casa] — Calculadora abre com largura 60 cm e R$ 515 por degrau — publicado
 - Pedido do usuário (áudio): os campos que já vêm preenchidos na Calculadora estavam em largura 70 cm e Preço/Degrau R$ 460; agora vêm 60 cm e R$ 515.
 - `src/components/CalculatorForm.tsx`: só os valores iniciais de `stairWidth` e `customStepPrice` (continua dando pra trocar no campo).

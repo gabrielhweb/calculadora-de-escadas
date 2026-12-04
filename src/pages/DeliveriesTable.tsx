@@ -7,7 +7,7 @@ import { formatCurrencyBRL } from '../utils';
 import { startOfWeek, endOfWeek, isBefore, isWithinInterval, parseISO, startOfDay } from 'date-fns';
 import { ptBR } from 'date-fns/locale';
 import { format as formatTZ } from 'date-fns-tz';
-import { parseContractData, getProp, extractNum, isNoStairContract } from '../utils/freightDimensions';
+import { parseContractData, getProp, extractNum, isNoStairContract, steelKgPrice } from '../utils/freightDimensions';
 import { resolveFreightInfo, buildFreightQuoteText, getInvoiceValue, copyTextToClipboard, MISSING_INFO } from '../utils/freightQuoteText';
 import { resolveClientInfo, normalizeName } from '../utils/clientInfo';
 import PageTitle from '../components/PageTitle';
@@ -193,7 +193,7 @@ export const DeliveriesTable: React.FC = () => {
                 lWid += 20;
                 const pArea = (lLen * lWid) / 10000;
                 const pWeight = pArea * (3.34 / 1000) * 7850;
-                const pCost = pWeight * 13.80;
+                const pCost = pWeight * steelKgPrice(parsedData);
                 totalWeight += pWeight;
                 totalCost += pCost;
             });
@@ -313,7 +313,7 @@ export const DeliveriesTable: React.FC = () => {
 
             const escadaWeight = stepsWeight + stringerWeight;
             if (escadaWeight > 0) {
-                const escadaCost = escadaWeight * 13.80;
+                const escadaCost = escadaWeight * steelKgPrice(parsedData);
                 const { totalWeight: landingsWeight, totalCost: landingsCost } = getLandingsTotalSteel(parsedData);
                 const totalSteelWeight = escadaWeight + landingsWeight;
                 const totalSteelCost = escadaCost + landingsCost;
@@ -345,7 +345,7 @@ export const DeliveriesTable: React.FC = () => {
                     const lWid = (Number(l.width) || 0) + 20;
                     const pArea = (lLen * lWid) / 10000;
                     const pWeight = pArea * (3.34 / 1000) * 7850;
-                    const pCost = pWeight * 13.80;
+                    const pCost = pWeight * steelKgPrice(parsedData);
                     if (pWeight > 0) {
                         med += `Peso Patamar: ${pWeight.toFixed(1)} kg\n`;
                         med += `Custo Aço: R$ ${pCost.toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}\n`;
@@ -388,7 +388,7 @@ export const DeliveriesTable: React.FC = () => {
                         totalOverallBars += seg1.totalBars;
                         gap1 = l.guardrailGapOverride !== undefined ? l.guardrailGapOverride : parseFloat(seg1.exactGap.toFixed(1));
                         trueLinear1 = Math.round((seg1.totalBars * h) + (2 * (l.guardrailLength || 0)));
-                        price1 = Math.round((trueLinear1 / 100) * 10);
+                        price1 = Math.round((trueLinear1 / 100) * 11);
                         totalPrice += price1;
                     }
 
@@ -399,7 +399,7 @@ export const DeliveriesTable: React.FC = () => {
                             totalOverallBars += seg2.totalBars - 1;
                             gap2 = l.guardrailGapOverride2 !== undefined ? l.guardrailGapOverride2 : parseFloat(seg2.exactGap.toFixed(1));
                             trueLinear2 = Math.round((seg2.totalBars * h) + (2 * (l.guardrailLength2 || 0)));
-                            price2 = Math.round((trueLinear2 / 100) * 10);
+                            price2 = Math.round((trueLinear2 / 100) * 11);
                             totalPrice += price2;
                         }
                     }
@@ -411,7 +411,7 @@ export const DeliveriesTable: React.FC = () => {
                             totalOverallBars += seg3.totalBars - 1;
                             gap3 = l.guardrailGapOverride3 !== undefined ? l.guardrailGapOverride3 : parseFloat(seg3.exactGap.toFixed(1));
                             trueLinear3 = Math.round((seg3.totalBars * h) + (2 * (l.guardrailLength3 || 0)));
-                            price3 = Math.round((trueLinear3 / 100) * 10);
+                            price3 = Math.round((trueLinear3 / 100) * 11);
                             totalPrice += price3;
                         }
                     }
@@ -483,7 +483,7 @@ export const DeliveriesTable: React.FC = () => {
                     let exactGap = (innerL - ((totalBars - 2) * 3)) / (totalBars - 1);
 
                     const gateTrueLinearFinal = Math.round((totalBars * h) + (2 * len));
-                    const gatePriceFinal = Math.round((gateTrueLinearFinal / 100) * 10);
+                    const gatePriceFinal = Math.round((gateTrueLinearFinal / 100) * 11);
                     const gateWeight = (gateTrueLinearFinal / 100) * 0.88;
 
                     med += l.gateIsBipartido ? `PORTÃO (BIPARTIDO)\n` : `PORTÃO\n`;
@@ -666,7 +666,7 @@ export const DeliveriesTable: React.FC = () => {
         }
 
         if (escadaWeight > 0) {
-            const escadaCost = escadaWeight * 13.80;
+            const escadaCost = escadaWeight * steelKgPrice(data);
             const { totalWeight: landingsWeight, totalCost: landingsCost } = getLandingsTotalSteel(data);
             const totalSteelWeight = escadaWeight + landingsWeight;
             const totalSteelCost = escadaCost + landingsCost;

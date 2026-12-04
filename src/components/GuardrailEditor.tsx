@@ -22,7 +22,7 @@ export const GuardrailEditor = ({ landing, updateLanding, InputField, isGate = f
         : (landing.guardrailPricePerMeter !== undefined ? landing.guardrailPricePerMeter : landing.gatePricePerMeter);
     const gPricePerMeter = (rawPrice !== undefined && rawPrice !== '' && !isNaN(Number(rawPrice)))
         ? Number(rawPrice)
-        : 50;
+        : 55;
 
     const renderSegment = (
         length: number, 

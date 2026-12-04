@@ -1534,7 +1534,7 @@ export default function ProductionQueue() {
                                                                                                 totalOverallBars += seg1.totalBars; 
                                                                                                 const gap1 = l.guardrailGapOverride !== undefined ? l.guardrailGapOverride : parseFloat(seg1.exactGap.toFixed(1));
                                                                                                 trueLinear1 = Math.round((seg1.totalBars * h) + (2 * (l.guardrailLength || 0)));
-                                                                                                const price1 = Math.round((trueLinear1 / 100) * 10);
+                                                                                                const price1 = Math.round((trueLinear1 / 100) * 11);
                                                                                                 totalPrice += price1;
                                                                                                 segmentsData.push({ name: `Lado 1${sName1}`, length: l.guardrailLength || 0, linear: trueLinear1, height: h, bars: seg1.totalBars, gap: gap1, price: price1 });
                                                                                             }
@@ -1544,7 +1544,7 @@ export default function ProductionQueue() {
                                                                                                     totalOverallBars += seg2.totalBars - 1; 
                                                                                                     const gap2 = l.guardrailGapOverride2 !== undefined ? l.guardrailGapOverride2 : parseFloat(seg2.exactGap.toFixed(1));
                                                                                                     trueLinear2 = Math.round((seg2.totalBars * h) + (2 * (l.guardrailLength2 || 0)));
-                                                                                                    const price2 = Math.round((trueLinear2 / 100) * 10);
+                                                                                                    const price2 = Math.round((trueLinear2 / 100) * 11);
                                                                                                     totalPrice += price2;
                                                                                                     segmentsData.push({ name: `Lado 2${sName2}`, length: l.guardrailLength2 || 0, linear: trueLinear2, height: h, bars: seg2.totalBars, gap: gap2, price: price2 });
                                                                                                 } 
@@ -1555,7 +1555,7 @@ export default function ProductionQueue() {
                                                                                                     totalOverallBars += seg3.totalBars - 1; 
                                                                                                     const gap3 = l.guardrailGapOverride3 !== undefined ? l.guardrailGapOverride3 : parseFloat(seg3.exactGap.toFixed(1));
                                                                                                     trueLinear3 = Math.round((seg3.totalBars * h) + (2 * (l.guardrailLength3 || 0)));
-                                                                                                    const price3 = Math.round((trueLinear3 / 100) * 10);
+                                                                                                    const price3 = Math.round((trueLinear3 / 100) * 11);
                                                                                                     totalPrice += price3;
                                                                                                     segmentsData.push({ name: `Lado 3${sName3}`, length: l.guardrailLength3 || 0, linear: trueLinear3, height: h, bars: seg3.totalBars, gap: gap3, price: price3 });
                                                                                                 } 
@@ -1574,7 +1574,7 @@ export default function ProductionQueue() {
                                                                                                 gateBars = l.gateBarsOverride !== undefined ? l.gateBarsOverride : (baseGaps + 1);
                                                                                                 gateBars = Math.max(2, gateBars);
                                                                                                 gateTrueLinear = Math.round((gateBars * gateH) + (2 * gateLen));
-                                                                                                gatePriceTotal = Math.round((gateTrueLinear / 100) * 10);
+                                                                                                gatePriceTotal = Math.round((gateTrueLinear / 100) * 11);
                                                                                             }
 
                                                                                             const totalWithGate = totalGuardrailLinear + gateTrueLinear;
@@ -1659,7 +1659,7 @@ export default function ProductionQueue() {
                                                                                                 {gateTubes > 0 && (() => {
                                                                                                     const gateLen = l.gateLength || 100;
                                                                                                     const gateH = l.gateHeight || 90;
-                                                                                                    const gPrice = Math.round((gateTrueLinearFinal / 100) * 10);
+                                                                                                    const gPrice = Math.round((gateTrueLinearFinal / 100) * 11);
                                                                                                     return (
                                                                                                         <p className="text-xs text-gray-600 dark:text-gray-400 mt-1">
                                                                                                             <span className="font-medium">Portãozinho:</span> Comp. {gateLen}cm | Comp. Linear {gateTrueLinearFinal}cm | Altura {gateH}cm - {gateTubes} tubos (vãos {((gateInnerL - ((gateTubes - 2) * 3)) / gateGaps).toFixed(1)}cm) - R$ {gPrice}

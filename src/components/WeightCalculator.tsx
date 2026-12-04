@@ -23,7 +23,7 @@ export const WeightCalculator: React.FC<WeightCalculatorProps> = ({
 }) => {
   // Densidade do Aço Carbono: 7850 kg/m³
   const STEEL_DENSITY = 7850;
-  const STEEL_PRICE_PER_KG = 13.80;
+  const STEEL_PRICE_PER_KG = 15.18;
   
   // Opções de espessura de chapa (mm)
   const thicknessOptions = [
@@ -193,7 +193,7 @@ export const WeightCalculator: React.FC<WeightCalculatorProps> = ({
                   <span className="text-2xl text-slate-400 ml-2">kg</span>
                 </div>
                 <div className="mt-2 text-emerald-400 font-bold text-xl">
-                  Custo Aprox: R$ {(totalWeightKg * 13.80).toFixed(2).replace('.', ',')}
+                  Custo Aprox: R$ {(totalWeightKg * 15.18).toFixed(2).replace('.', ',')}
                 </div>
               </div>
           </div>
@@ -335,7 +335,7 @@ export const WeightCalculator: React.FC<WeightCalculatorProps> = ({
                   <span className="text-2xl text-slate-400 ml-2">kg</span>
                 </div>
                 <div className="mt-2 text-emerald-400 font-bold text-xl">
-                  Custo Aprox: R$ {(totalWeightKg * 13.80).toFixed(2).replace('.', ',')}
+                  Custo Aprox: R$ {(totalWeightKg * 15.18).toFixed(2).replace('.', ',')}
                 </div>
               </div>
           </div>

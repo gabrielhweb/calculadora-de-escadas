@@ -344,7 +344,7 @@ export default function LaserInvoiceCheck() {
                     <h2 className="of-stencil text-xl text-gray-900 dark:text-white mb-3">Notas salvas · preço do kg</h2>
                     {savedList.length === 0 && <p className="text-sm text-gray-500">Nenhuma nota salva ainda.</p>}
                     {savedList.map((n: any) => <div key={n.number} className="flex justify-between text-sm py-1 border-b border-gray-200 dark:border-gray-700"><span>{fmtDate(n.issueDate)} · NF {n.number} · {(n.clients || []).join(' / ')}</span><span>{formatCurrencyBRL(n.total)} · <b>{formatCurrencyBRL(n.pricePerKg)}/kg</b></span></div>)}
-                    <p className="text-[11px] text-gray-500 mt-2">Hoje ele cobra R$ 13,80/kg. Se subir, a conta do site (R$ 14,24 no peso teórico) precisa subir junto.</p>
+                    <p className="text-[11px] text-gray-500 mt-2">Hoje ele cobra R$ 15,18/kg. Se subir, a conta do site (R$ 15,66 no peso teórico) precisa subir junto.</p>
                 </div>
             </div>
         </div>

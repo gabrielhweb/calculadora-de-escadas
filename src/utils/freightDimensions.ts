@@ -58,8 +58,11 @@ export const calcLandingsWeightKg = (landings?: any[]) => {
 };
 
 // Preço do kg que o Jefferson (corte a laser) cobra; xadrez sai mais caro
-export const STEEL_PRICE_PER_KG = 14.24;
-const XADREZ_PRICE_PER_KG = 15.235;
+export const STEEL_PRICE_PER_KG = 15.66; // era 14,24 até 04/12/2026 (+10%)
+const XADREZ_PRICE_PER_KG = 16.76; // era 15,235 (+10%)
+// R$/kg da nota do Jefferson (era 13,80 até 04/12/2026); o orçamento pode trocar e o contrato guarda em steelPricePerKg
+export const STEEL_NOTE_PRICE_PER_KG = 15.18;
+export const steelKgPrice = (data: any) => Number(getProp(data, 'steelPricePerKg')) || STEEL_NOTE_PRICE_PER_KG;
 
 export type LaserPiece = { kind: 'viga' | 'degrau'; lengthMm: number; widthMm: number; thicknessMm: number; qty: number; pricePerKg: number };
 
@@ -80,7 +83,7 @@ export const laserCutPieces = (p: { steps: number; treadDepthCm: number; stepHei
     ];
 };
 
-/** Peso teórico da chapa (retângulo x espessura x 7,85). O Jefferson lança na nota ~3,2% a mais e cobra R$ 13,80/kg, que dá o mesmo que R$ 14,24 no peso teórico. */
+/** Peso teórico da chapa (retângulo x espessura x 7,85). O Jefferson lança na nota ~3,2% a mais e cobra R$ 15,18/kg (era 13,80 até 04/12/2026), que dá o mesmo que R$ 15,66 no peso teórico. */
 export const laserPieceKg = (pc: { lengthMm: number; widthMm: number; thicknessMm: number; qty: number }) =>
     (pc.lengthMm / 1000) * (pc.widthMm / 1000) * (pc.thicknessMm / 1000) * STEEL_DENSITY * pc.qty;
 

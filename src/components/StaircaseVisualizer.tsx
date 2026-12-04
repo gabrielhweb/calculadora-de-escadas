@@ -9,7 +9,7 @@ import { OrbitControls, Html, Line } from '@react-three/drei';
 import * as THREE from 'three';
 import { GuardrailPreview } from './GuardrailPreview';
 import { LandingPreview } from './LandingPreview';
-import { calcFoldedPackage, estimatePreliminaryMaterials } from '../utils/freightDimensions';
+import { calcFoldedPackage, estimatePreliminaryMaterials, STEEL_NOTE_PRICE_PER_KG } from '../utils/freightDimensions';
 
 interface StaircaseVisualizerProps {
   option: ProposalOption;
@@ -30,6 +30,7 @@ interface StaircaseVisualizerProps {
   hideUI?: boolean;
   stairDirection?: 'standard' | 'mirrored'; 
   referenceDoor?: ReferenceDoor;
+  onSteelPriceChange?: (pricePerKg: number) => void;
 }
 
 // Tipos para a Engine 3D Simples
@@ -520,12 +521,13 @@ const Interactive3DStair: React.FC<{
 
 const StaircaseVisualizer: React.FC<StaircaseVisualizerProps> = ({ 
     option, totalHeight, inputData, treadMaterial, slabOpening, slabThickness = 15, onClose, printMode = false, initialViewMode = 'side', onApplyCorrection, forcedState,
-    captureRef, hideUI = false, stairDirection = 'standard', referenceDoor
+    captureRef, hideUI = false, stairDirection = 'standard', referenceDoor, onSteelPriceChange
 }) => {
   // --- PROTEÇÃO CONTRA DADOS NULOS ---
   if (!option) return null;
 
   const [viewMode, setViewMode] = useState<'side' | '3d'>(initialViewMode || 'side');
+  const [steelKgText, setSteelKgText] = useState(String(inputData?.steelPricePerKg || STEEL_NOTE_PRICE_PER_KG));
   const [headroomInput, setHeadroomInput] = useState(200);
   const [targetHeadroom, setTargetHeadroom] = useState(200); 
   const [zoom, setZoom] = useState(printMode ? 1 : 1.1); 
@@ -1695,6 +1697,7 @@ const isGuardrailOnly = inputData?.quoteType === 'guardrail';
       woodType: inputData?.woodType,
       landings: option.landings,
   });
+  const steelKg = inputData?.steelPricePerKg || STEEL_NOTE_PRICE_PER_KG;
   if (printMode && !hideUI) {
       return (
         <div ref={internalCanvasRef} className="bg-white p-4 inline-block">
@@ -1789,9 +1792,25 @@ const isGuardrailOnly = inputData?.quoteType === 'guardrail';
                         <dt className="text-slate-300">Material</dt>
                         <dd className="font-semibold leading-snug">{estimate.material}</dd>
                     </div>
-                    <div className="flex justify-between gap-3 border-t border-slate-700 pt-2">
+                    <div className="flex justify-between items-center gap-3 border-t border-slate-700 pt-2">
+                        <dt className="text-slate-300"><label htmlFor="steel-kg-price">Preço do kg (aço)</label></dt>
+                        <dd className="flex items-center gap-1">
+                            R$
+                            <input
+                                id="steel-kg-price"
+                                type="number"
+                                step="0.01"
+                                min="0"
+                                value={steelKgText}
+                                disabled={!onSteelPriceChange}
+                                onChange={e => { setSteelKgText(e.target.value); const v = parseFloat(e.target.value); if (v > 0) onSteelPriceChange?.(v); }}
+                                className="w-20 bg-white text-black border border-slate-600 rounded px-1 py-0.5 text-right font-bold"
+                            />
+                        </dd>
+                    </div>
+                    <div className="flex justify-between gap-3">
                         <dt className="text-slate-300">Matéria-prima (aço) aprox.</dt>
-                        <dd className="font-black text-amber-400">{estimate.rawMaterialCost.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</dd>
+                        <dd className="font-black text-amber-400">{(estimate.rawMaterialCost * steelKg / STEEL_NOTE_PRICE_PER_KG).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })}</dd>
                     </div>
                 </dl>
             </div>

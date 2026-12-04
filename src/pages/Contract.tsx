@@ -3008,7 +3008,7 @@ const Contract = () => {
                       const gatePricePerMeter =
                         landing.gatePricePerMeter !== undefined
                           ? landing.gatePricePerMeter
-                          : 50;
+                          : 55;
 
                       let innerL = gateLength - 6;
                       if (innerL < 0) innerL = 0;

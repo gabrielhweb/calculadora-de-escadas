@@ -886,7 +886,7 @@ export const ContractsList: React.FC = () => {
                                     const landing = calcLandingsWeightKg(getProp(d, 'landings')) * STEEL_PRICE_PER_KG;
                                     if (!stair && !landing) return null;
                                     return (
-                                        <div className="text-xs mb-2 px-2 py-1.5 rounded bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200" title="Estimativa do corte a laser (chapa × R$ 14,24/kg). Confira com o orçamento do Jefferson antes de mandar pra produção.">
+                                        <div className="text-xs mb-2 px-2 py-1.5 rounded bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-200" title="Estimativa do corte a laser (chapa × R$ 15,66/kg). Confira com o orçamento do Jefferson antes de mandar pra produção.">
                                             <div className="font-bold uppercase text-[10px] text-gray-500 dark:text-gray-400">Corte a laser (Jefferson)</div>
                                             {stair > 0 && <div className="flex justify-between"><span>Escada</span><span className="font-bold">{formatCurrencyBRL(stair)}</span></div>}
                                             {landing > 0 && <div className="flex justify-between"><span>Patamar</span><span className="font-bold">{formatCurrencyBRL(landing)}</span></div>}
