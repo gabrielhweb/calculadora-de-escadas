@@ -92,7 +92,7 @@ const CalculatorForm: React.FC<CalculatorFormProps> = ({ onCalculate, mode = 'st
   const [totalHeight, setTotalHeight] = useState<string>('300');
   const [heightUnit, setHeightUnit] = useState<'cm' | 'm'>('cm');
   const [desiredSteps, setDesiredSteps] = useState<string>('12');
-  const [stairWidth, setStairWidth] = useState<string>('70');
+  const [stairWidth, setStairWidth] = useState<string>('60');
   const [widthUnit, setWidthUnit] = useState<'cm' | 'm'>('cm');
   const [treadDepth, setTreadDepth] = useState<string>('20');
   const [depthUnit, setDepthUnit] = useState<'cm' | 'm'>('cm');
@@ -109,7 +109,7 @@ const CalculatorForm: React.FC<CalculatorFormProps> = ({ onCalculate, mode = 'st
   const [slabThickness, setSlabThickness] = useState<string>('15');
   const [slabOpening, setSlabOpening] = useState<string>('');
   const [openingUnit, setOpeningUnit] = useState<'cm' | 'm'>('cm');
-  const [customStepPrice, setCustomStepPrice] = useState<string>('460');
+  const [customStepPrice, setCustomStepPrice] = useState<string>('515');
   const [customTotalLength, setCustomTotalLength] = useState<string>('');
   const [customTotalLengthOption, setCustomTotalLengthOption] = useState<'all' | '1' | '2' | '3' | '1_2' | '1_3' | '2_3'>('all');
   const [lengthUnit, setLengthUnit] = useState<'cm' | 'm'>('cm');

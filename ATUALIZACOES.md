@@ -4,6 +4,10 @@ Registro do que cada máquina (empresa / casa) mudou no projeto. Ler antes de co
 
 # Diário
 
+### 2026-12-04 — [casa] — Calculadora abre com largura 60 cm e R$ 515 por degrau — publicado
+- Pedido do usuário (áudio): os campos que já vêm preenchidos na Calculadora estavam em largura 70 cm e Preço/Degrau R$ 460; agora vêm 60 cm e R$ 515.
+- `src/components/CalculatorForm.tsx`: só os valores iniciais de `stairWidth` e `customStepPrice` (continua dando pra trocar no campo).
+
 ### 2026-12-02 — [empresa] — Publicado: Conferência do Laser no menu de Contratos
 - Usuário falou "pode subir": branch `menu-conferencia` juntado no `main` e publicado. Branch apagado.
 - **Acompanhar:** não conferido (navegador do app deslogado).
