@@ -158,13 +158,23 @@ export default function GuardrailCalculator({ onCalculate }: GuardrailCalculator
                             Adicione guarda-corpos e portõezinhos avulsos para orçar.
                         </p>
                     </div>
-                    <div className="flex flex-col md:flex-row gap-2">
+                    <div className="flex flex-col md:flex-row md:flex-wrap gap-2">
                         <button onClick={handleAddGuardrail} className="bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 rounded-lg font-bold shadow transition-colors text-sm">
                             + Guarda-Corpo
                         </button>
                         <button onClick={handleAddGate} className="bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 rounded-lg font-bold shadow transition-colors text-sm">
                             + Portão
                         </button>
+                        {guardrails.length > 0 && (
+                            <button
+                                onClick={() => import('../utils/productionPdfGenerator').then(({ generateGuardrailsOnlyPDF }) =>
+                                    generateGuardrailsOnlyPDF(guardrails, 'Desenho técnico', true))}
+                                className="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-lg font-bold shadow transition-colors text-sm"
+                                title="Abrir o desenho técnico com as medidas de agora (lista de cortes e folga das barras)"
+                            >
+                                📐 Desenho técnico
+                            </button>
+                        )}
                         <button onClick={handleCalculate} className="bg-highlight hover:bg-yellow-600 text-white px-4 py-2 rounded-lg font-bold shadow transition-colors text-sm flex items-center justify-center gap-2">
                             <Icon name="calc" /> Calcular Valores
                         </button>

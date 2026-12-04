@@ -960,7 +960,8 @@ export const drawProposalSummaryPage = (doc: jsPDF, landings: any[], startY: num
     return finalY;
 };
 
-export const generateGuardrailsOnlyPDF = (landings: any[], clientName: string) => {
+// open: mostra o desenho numa aba nova (Tabela de Entregas / orçamento) em vez de baixar
+export const generateGuardrailsOnlyPDF = (landings: any[], clientName: string, open = false) => {
     const hasAny = landings.some(l => l.hasGuardrail || l.hasGate);
     if (!hasAny) return;
 
@@ -971,6 +972,7 @@ export const generateGuardrailsOnlyPDF = (landings: any[], clientName: string) =
     drawGuardrailsPage(doc, landings, clientName);
     doc.deletePage(1);
 
-    doc.save(`PROJETO_GUARDA_CORPO_${clientName.replace(/\s+/g, '_')}.pdf`);
+    if (open) window.open(doc.output('bloburl'), '_blank');
+    else doc.save(`PROJETO_GUARDA_CORPO_${clientName.replace(/\s+/g, '_')}.pdf`);
 };
 

@@ -4,6 +4,13 @@ Registro do que cada máquina (empresa / casa) mudou no projeto. Ler antes de co
 
 # Diário
 
+### 2026-12-04 — [casa] — Desenho do guarda-corpo/portão na Tabela de Entregas e no orçamento de guarda-corpo — publicado
+- Pedido do usuário (áudios, caso Gustavo Storti): na Tabela de Entregas só tinham as medidas escritas; pra ver o desenho tinha que voltar em Meus Contratos → ficha técnica. E no orçamento de guarda-corpo queria gerar o desenho na hora, quando o cliente muda uma medida.
+- **Tabela de Entregas** (`DeliveriesTable.tsx`): na coluna FAB. ADICIONAIS, contrato com guarda-corpo ou portão ganha o botão **📐 Ver desenho**, que abre numa aba nova o mesmo desenho da ficha técnica (um por item: guarda-corpo lado 1/2/3, portão), com lista de cortes e folga das barras. Não sai na impressão.
+- **Orçamento "Somente Guarda-Corpo & Portão"** (`GuardrailCalculator.tsx`): botão **📐 Desenho técnico** abre o desenho com as medidas da tela (sem precisar calcular nem salvar). Botões do topo agora quebram linha quando a tela é estreita.
+- `generateGuardrailsOnlyPDF` (`productionPdfGenerator.ts`) ganhou o parâmetro `open` (abre em aba nova em vez de baixar); Meus Contratos continua baixando.
+- Testado no localhost no orçamento de guarda-corpo (portão + guarda-corpo saem certos). A Tabela de Entregas não deu pra testar (login não funciona no localhost). No guarda-corpo avulso o título sai "PATAMAR 1/2" (numeração do item).
+
 ### 2026-12-04 — [casa] — Aumento de 10% no material (chapa, tubos, guarda-corpo/portão) + R$/kg editável no orçamento — publicado
 - Pedido do usuário (áudio da Sofia/Paulo): teve aumento de 10% em tudo; o custo estimado da chapa (kg → R$) na Tabela de Entregas e no orçamento e o preço do guarda-corpo/portão (R$ 50/m pré-fixado) sobem 10%.
 - Chapa (corte a laser): `STEEL_PRICE_PER_KG` 14,24 → **15,66** e xadrez 15,235 → **16,76** (`freightDimensions.ts`; usado no orçamento/3D, Controle de Contratos e Conferência do Laser). Textos de ajuda em `ContractsList.tsx` e `LaserInvoiceCheck.tsx` ("cobra R$ 15,18/kg").

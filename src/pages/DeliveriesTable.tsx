@@ -1288,6 +1288,16 @@ export const DeliveriesTable: React.FC = () => {
                                                 >
                                                     {measurementsAdicionais || '-'}
                                                 </div>
+                                                {(getProp(data, 'landings') || []).some((l: any) => l.hasGuardrail || l.hasGate) && (
+                                                    <button
+                                                        onClick={() => import('../utils/productionPdfGenerator').then(({ generateGuardrailsOnlyPDF }) =>
+                                                            generateGuardrailsOnlyPDF(getProp(data, 'landings'), contract.clientName || data?.userData?.name || 'CLIENTE', true))}
+                                                        className="print-hidden mt-1 w-full text-xs font-bold py-1 rounded bg-indigo-600 hover:bg-indigo-700 text-white font-sans"
+                                                        title="Abrir o desenho dos guarda-corpos e portões (igual à ficha técnica)"
+                                                    >
+                                                        📐 Ver desenho
+                                                    </button>
+                                                )}
                                             </td>
                                             <td className="p-2 align-middle print-hidden flex flex-col gap-2">
                                                 <button 
