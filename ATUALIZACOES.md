@@ -4,6 +4,12 @@ Registro do que cada máquina (empresa / casa) mudou no projeto. Ler antes de co
 
 # Diário
 
+### 2026-12-09 — [casa] — 4 contratos voltados pra Produção em Meus Contratos (dado no banco)
+- Com autorização do usuário (logado no navegador do app), cliquei em **Produção →** na Nilce Maria Martins Dos Reis, Geraldo Ribeiro Costa, Beatriz Grance Rinn e Juliana Menin Silberschmidt: estavam em Falta Assinar mas já estavam na Fila. Conferido depois: os 4 em Em Produção (19 na coluna) e cada um aparece uma vez só na Fila (não duplicou).
+- Ficou em Falta Assinar só o Jorge Luis Sergio (criado hoje; já está na Fila — ver com a Sofia se já assinou).
+- Hernandez e Marco Peruchi já tinham sido movidos pra Entregue por alguém.
+- **Pendente:** Juliana está com data de entrega **07/01/1902** em Meus Contratos (erro de digitação) — corrigir.
+
 ### 2026-12-09 — [casa] — Setinha ← (voltar pra Falta Assinar) pede confirmação — publicado
 - Nilce e Geraldo continuavam em Falta Assinar: a correção do lápis não devolve os que já estavam gravados assim; a Sofia precisa clicar em **Produção →** no cartão.
 - Outra causa provável: em Meus Contratos, o cartão de Produção tem a setinha ← colada no botão Entregue, que mandava pra Falta Assinar sem perguntar (toque errado no celular). Agora pergunta "Voltar <cliente> pra Falta Assinar?" (`ContractsList.tsx`).
