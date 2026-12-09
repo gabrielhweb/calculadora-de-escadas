@@ -964,7 +964,7 @@ export const ContractsList: React.FC = () => {
                                     {status === 'producao' && (
                                         <>
                                             <button 
-                                                onClick={() => moveContract(contract.id, 'falta_assinar')}
+                                                onClick={() => window.confirm(`Voltar ${contract.clientName || 'este contrato'} pra Falta Assinar?`) && moveContract(contract.id, 'falta_assinar')}
                                                 className="px-2 bg-gray-100 hover:bg-gray-200 dark:bg-gray-600 dark:hover:bg-gray-500 text-gray-700 dark:text-gray-200 text-xs py-1.5 rounded font-medium transition-colors"
                                                 title="Voltar"
                                             >

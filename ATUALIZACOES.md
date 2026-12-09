@@ -4,6 +4,11 @@ Registro do que cada máquina (empresa / casa) mudou no projeto. Ler antes de co
 
 # Diário
 
+### 2026-12-09 — [casa] — Setinha ← (voltar pra Falta Assinar) pede confirmação — publicado
+- Nilce e Geraldo continuavam em Falta Assinar: a correção do lápis não devolve os que já estavam gravados assim; a Sofia precisa clicar em **Produção →** no cartão.
+- Outra causa provável: em Meus Contratos, o cartão de Produção tem a setinha ← colada no botão Entregue, que mandava pra Falta Assinar sem perguntar (toque errado no celular). Agora pergunta "Voltar <cliente> pra Falta Assinar?" (`ContractsList.tsx`).
+- Não testado logado (login não funciona no localhost).
+
 ### 2026-12-09 — [casa] — Contratos voltando sozinhos pra "Falta Assinar" ao editar — publicado
 - Relato (prints do WhatsApp): Hernandez Adm, Marco Cesar Peruchi e Nilce Maria Martin… apareceram em Falta Assinar em Meus Contratos, mas já estão em instalação.
 - Causa: contrato sem o campo `status` no banco aparece na coluna Produção (`renderColumn` usa `'producao'` como padrão), mas o lápis ✏️ (editar) abria o formulário com `'pendente'`. O "Status Geral" mostrava "Falta Assinar" e, ao salvar qualquer coisa (valor, data, medida), gravava `pendente`, que cai na coluna Falta Assinar.
