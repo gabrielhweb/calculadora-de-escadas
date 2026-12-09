@@ -282,7 +282,8 @@ export const ContractsList: React.FC = () => {
             clientName: contract.clientName || '',
             totalValue: val,
             createdAt: dateString,
-            status: contract.status || 'pendente',
+            // contrato sem status aparece em Produção (renderColumn); antes abria como 'pendente' e salvar jogava pra Falta Assinar
+            status: contract.status || 'producao',
             paymentStatus: contract.paymentStatus || 'a_receber',
             deliveryStatus: contract.deliveryStatus || 'em_producao',
             contractDataString: dataString,

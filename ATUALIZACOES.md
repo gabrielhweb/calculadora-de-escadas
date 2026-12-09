@@ -4,6 +4,13 @@ Registro do que cada máquina (empresa / casa) mudou no projeto. Ler antes de co
 
 # Diário
 
+### 2026-12-09 — [casa] — Contratos voltando sozinhos pra "Falta Assinar" ao editar — publicado
+- Relato (prints do WhatsApp): Hernandez Adm, Marco Cesar Peruchi e Nilce Maria Martin… apareceram em Falta Assinar em Meus Contratos, mas já estão em instalação.
+- Causa: contrato sem o campo `status` no banco aparece na coluna Produção (`renderColumn` usa `'producao'` como padrão), mas o lápis ✏️ (editar) abria o formulário com `'pendente'`. O "Status Geral" mostrava "Falta Assinar" e, ao salvar qualquer coisa (valor, data, medida), gravava `pendente`, que cai na coluna Falta Assinar.
+- Correção (`ContractsList.tsx`, `openEditModal`): o padrão do formulário agora é `'producao'`, igual à coluna.
+- Os 3 que já foram parar lá precisam ser voltados à mão (botão "Produção →" no cartão); o pedido da Fila não é duplicado (só cria se não existir).
+- Não testado logado (login não funciona no localhost).
+
 ### 2026-12-04 — [casa] — Desenho do guarda-corpo/portão na Tabela de Entregas e no orçamento de guarda-corpo — publicado
 - Pedido do usuário (áudios, caso Gustavo Storti): na Tabela de Entregas só tinham as medidas escritas; pra ver o desenho tinha que voltar em Meus Contratos → ficha técnica. E no orçamento de guarda-corpo queria gerar o desenho na hora, quando o cliente muda uma medida.
 - **Tabela de Entregas** (`DeliveriesTable.tsx`): na coluna FAB. ADICIONAIS, contrato com guarda-corpo ou portão ganha o botão **📐 Ver desenho**, que abre numa aba nova o mesmo desenho da ficha técnica (um por item: guarda-corpo lado 1/2/3, portão), com lista de cortes e folga das barras. Não sai na impressão.
