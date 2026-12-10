@@ -4,6 +4,11 @@ Registro do que cada máquina (empresa / casa) mudou no projeto. Ler antes de co
 
 # Diário
 
+### 2026-12-10 — [empresa] — Data de entrega da Juliana corrigida (dado no banco)
+- Com o usuário logado no navegador do app: Juliana Menin Silberschmidt estava com entrega **07/01/1902**; trocada pra **07/01/2027** (data confirmada pelo usuário) na coluna Data entrega do Controle de Contratos, que grava na Fila e no contrato. Conferido em Meus Contratos: "Entrega: 07/01/2027".
+- **Acompanhar:** Hilton (entrega 11/12/2026) e Paulo Henrique (17/12/2026) já têm data de entrega → **resolvido**, tirado da lista. Alexandre Bergamo: continua como Entregue → ainda pendente (confirmar que recebeu).
+- Nenhum código mudou.
+
 ### 2026-12-09 — [casa] — 4 contratos voltados pra Produção em Meus Contratos (dado no banco)
 - Com autorização do usuário (logado no navegador do app), cliquei em **Produção →** na Nilce Maria Martins Dos Reis, Geraldo Ribeiro Costa, Beatriz Grance Rinn e Juliana Menin Silberschmidt: estavam em Falta Assinar mas já estavam na Fila. Conferido depois: os 4 em Em Produção (19 na coluna) e cada um aparece uma vez só na Fila (não duplicou).
 - Ficou em Falta Assinar só o Jorge Luis Sergio (criado hoje; já está na Fila — ver com a Sofia se já assinou).
