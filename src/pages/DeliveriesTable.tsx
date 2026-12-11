@@ -35,6 +35,9 @@ export const DeliveriesTable: React.FC = () => {
     const [dateTo, setDateTo] = useState('');
     // Clientes marcados pra imprimir só eles (ex.: reimprimir a folha que sujou); vazio = imprime todos
     const [printOnly, setPrintOnly] = useState<Set<string>>(new Set());
+    // Botão Imprimir abre o menu "Imprimir todos" / "Selecionar quem imprimir"; selecionando, aparecem as caixinhas
+    const [printMenuOpen, setPrintMenuOpen] = useState(false);
+    const [selectingPrint, setSelectingPrint] = useState(false);
     const togglePrintOnly = (id: string) => setPrintOnly(prev => {
         const next = new Set(prev);
         if (next.has(id)) next.delete(id); else next.add(id);
@@ -947,16 +950,38 @@ export const DeliveriesTable: React.FC = () => {
                             <button type="button" onClick={() => { setDateFrom(''); setDateTo(''); }} className="text-red-600 font-black px-1" title="Limpar o filtro de datas">×</button>
                         )}
                     </label>
-                    <button
-                        onClick={handlePrint}
-                        className="bg-amber-600 hover:bg-amber-700 text-white px-5 py-2.5 rounded-lg font-bold shadow-md flex items-center gap-2 transition-colors"
-                    >
-                        <Icon name="printer" /> {printOnly.size > 0 ? `Imprimir ${printOnly.size} marcado${printOnly.size > 1 ? 's' : ''}` : 'Imprimir'}
-                    </button>
-                    {printOnly.size > 0 && (
-                        <button type="button" onClick={() => setPrintOnly(new Set())} className="text-sm font-bold text-red-600 hover:text-red-800" title="Desmarcar todos e voltar a imprimir a tabela inteira">
-                            × Desmarcar
-                        </button>
+                    {selectingPrint ? (
+                        <>
+                            <button
+                                onClick={handlePrint}
+                                disabled={printOnly.size === 0}
+                                className="bg-amber-600 hover:bg-amber-700 disabled:opacity-50 disabled:cursor-not-allowed text-white px-5 py-2.5 rounded-lg font-bold shadow-md flex items-center gap-2 transition-colors"
+                            >
+                                <Icon name="printer" /> {printOnly.size > 0 ? `Imprimir ${printOnly.size} marcado${printOnly.size > 1 ? 's' : ''}` : 'Marque quem imprimir'}
+                            </button>
+                            <button type="button" onClick={() => { setSelectingPrint(false); setPrintOnly(new Set()); }} className="text-sm font-bold text-red-600 hover:text-red-800" title="Sair da seleção e voltar a imprimir a tabela inteira">
+                                × Cancelar
+                            </button>
+                        </>
+                    ) : (
+                        <div className="relative">
+                            <button
+                                onClick={() => setPrintMenuOpen(o => !o)}
+                                className="bg-amber-600 hover:bg-amber-700 text-white px-5 py-2.5 rounded-lg font-bold shadow-md flex items-center gap-2 transition-colors"
+                            >
+                                <Icon name="printer" /> Imprimir ▾
+                            </button>
+                            {printMenuOpen && (
+                                <div className="absolute right-0 mt-1 z-30 w-56 bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-600 rounded-lg shadow-lg overflow-hidden">
+                                    <button type="button" onClick={() => { setPrintMenuOpen(false); setPrintOnly(new Set()); setTimeout(handlePrint, 50); }} className="block w-full text-left px-4 py-3 text-sm font-bold text-gray-800 dark:text-gray-100 hover:bg-amber-50 dark:hover:bg-gray-700">
+                                        Imprimir todos
+                                    </button>
+                                    <button type="button" onClick={() => { setPrintMenuOpen(false); setSelectingPrint(true); }} className="block w-full text-left px-4 py-3 text-sm font-bold text-gray-800 dark:text-gray-100 hover:bg-amber-50 dark:hover:bg-gray-700 border-t border-gray-200 dark:border-gray-600">
+                                        Selecionar quem imprimir
+                                    </button>
+                                </div>
+                            )}
+                        </div>
                     )}
                 </div>
             </div>
@@ -1090,10 +1115,12 @@ export const DeliveriesTable: React.FC = () => {
                                     return (
                                         <tr key={contract.id} className={`hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors print:hover:bg-white text-gray-800 dark:text-gray-300 ${printOnly.has(contract.id) ? 'bg-amber-50 dark:bg-amber-900/20 print:bg-white' : ''} ${printOnly.size > 0 && !printOnly.has(contract.id) ? 'print:hidden' : ''}`}>
                                             <td className="p-2 align-top">
-                                                <label className="print-hidden flex items-center gap-1 px-2 text-xs font-bold text-amber-700 dark:text-amber-400 cursor-pointer select-none" title="Marque pra imprimir só os clientes marcados">
-                                                    <input type="checkbox" checked={printOnly.has(contract.id)} onChange={() => togglePrintOnly(contract.id)} className="w-4 h-4 accent-amber-600" />
-                                                    Imprimir este
-                                                </label>
+                                                {selectingPrint && (
+                                                    <label className="print-hidden flex items-center gap-1 px-2 text-xs font-bold text-amber-700 dark:text-amber-400 cursor-pointer select-none" title="Marque pra imprimir só os clientes marcados">
+                                                        <input type="checkbox" checked={printOnly.has(contract.id)} onChange={() => togglePrintOnly(contract.id)} className="w-4 h-4 accent-amber-600" />
+                                                        Imprimir este
+                                                    </label>
+                                                )}
                                                 <div 
                                                     className="font-bold px-2 py-1 text-base print:text-[16px] print:font-black editable-cell"
                                                     contentEditable

@@ -6,7 +6,7 @@ Registro do que cada máquina (empresa / casa) mudou no projeto. Ler antes de co
 
 ### 2026-12-11 — [empresa] — Tabela de Entregas: imprimir só os clientes marcados (branch `imprimir-marcados`, ainda NÃO publicado)
 - **Pedido (áudio da Sofia, transcrito pelo Gemini):** às vezes uma folha suja ou rasga; queria marcar só 2–3 pessoas e imprimir só elas, sem imprimir a tabela toda de novo.
-- **O que mudou** (`src/pages/DeliveriesTable.tsx`): caixinha **"Imprimir este"** em cima do nome de cada cliente (não sai no papel). Com algum marcado, o botão vira **"Imprimir N marcados"** e a impressão sai só com eles (os outros ficam `print:hidden`); a linha marcada fica amarelinha na tela. Botão **"× Desmarcar"** volta a imprimir tudo. Funciona junto com o filtro de datas.
+- **O que mudou** (`src/pages/DeliveriesTable.tsx`): o botão **Imprimir ▾** abre duas opções: **"Imprimir todos"** (igual antes) e **"Selecionar quem imprimir"**. Selecionando, aparece a caixinha **"Imprimir este"** em cima do nome de cada cliente (não sai no papel); o botão vira **"Imprimir N marcados"** e a impressão sai só com eles (os outros ficam `print:hidden`); a linha marcada fica amarelinha na tela. **"× Cancelar"** sai da seleção. Funciona junto com o filtro de datas.
 - **Testado:** `tsc` ok. Não testado logado (tela exige login).
 - **Pendente:** usuário aprovar ("pode subir").
 
