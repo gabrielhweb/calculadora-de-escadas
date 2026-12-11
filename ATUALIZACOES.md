@@ -4,6 +4,12 @@ Registro do que cada máquina (empresa / casa) mudou no projeto. Ler antes de co
 
 # Diário
 
+### 2026-12-11 — [empresa] — Tabela de Entregas: imprimir só os clientes marcados (branch `imprimir-marcados`, ainda NÃO publicado)
+- **Pedido (áudio da Sofia, transcrito pelo Gemini):** às vezes uma folha suja ou rasga; queria marcar só 2–3 pessoas e imprimir só elas, sem imprimir a tabela toda de novo.
+- **O que mudou** (`src/pages/DeliveriesTable.tsx`): o botão **Imprimir ▾** abre duas opções: **"Imprimir todos"** (igual antes) e **"Selecionar quem imprimir"**. Selecionando, aparece a caixinha **"Imprimir este"** em cima do nome de cada cliente (não sai no papel); o botão vira **"Imprimir N marcados"** e a impressão sai só com eles (os outros ficam `print:hidden`); a linha marcada fica amarelinha na tela. **"× Cancelar"** sai da seleção. Funciona junto com o filtro de datas.
+- **Testado:** `tsc` ok. Não testado logado (tela exige login).
+- **Pendente:** usuário aprovar ("pode subir").
+
 ### 2026-12-10 — [empresa] — Data de entrega da Juliana corrigida (dado no banco)
 - Com o usuário logado no navegador do app: Juliana Menin Silberschmidt estava com entrega **07/01/1902**; trocada pra **07/01/2027** (data confirmada pelo usuário) na coluna Data entrega do Controle de Contratos, que grava na Fila e no contrato. Conferido em Meus Contratos: "Entrega: 07/01/2027".
 - **Acompanhar:** Hilton (entrega 11/12/2026) e Paulo Henrique (17/12/2026) já têm data de entrega → **resolvido**, tirado da lista. Alexandre Bergamo: continua como Entregue → ainda pendente (confirmar que recebeu).
