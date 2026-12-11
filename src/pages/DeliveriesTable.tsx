@@ -33,6 +33,13 @@ export const DeliveriesTable: React.FC = () => {
     // Filtro opcional pela Data entrega (pra imprimir só um período); vazio = todas
     const [dateFrom, setDateFrom] = useState('');
     const [dateTo, setDateTo] = useState('');
+    // Clientes marcados pra imprimir só eles (ex.: reimprimir a folha que sujou); vazio = imprime todos
+    const [printOnly, setPrintOnly] = useState<Set<string>>(new Set());
+    const togglePrintOnly = (id: string) => setPrintOnly(prev => {
+        const next = new Set(prev);
+        if (next.has(id)) next.delete(id); else next.add(id);
+        return next;
+    });
     const [orientation, setOrientation] = useState<'landscape' | 'portrait'>(() => {
         try { return localStorage.getItem('entregas_orientacao') === 'portrait' ? 'portrait' : 'landscape'; } catch { return 'landscape'; }
     });
@@ -944,8 +951,13 @@ export const DeliveriesTable: React.FC = () => {
                         onClick={handlePrint}
                         className="bg-amber-600 hover:bg-amber-700 text-white px-5 py-2.5 rounded-lg font-bold shadow-md flex items-center gap-2 transition-colors"
                     >
-                        <Icon name="printer" /> Imprimir
+                        <Icon name="printer" /> {printOnly.size > 0 ? `Imprimir ${printOnly.size} marcado${printOnly.size > 1 ? 's' : ''}` : 'Imprimir'}
                     </button>
+                    {printOnly.size > 0 && (
+                        <button type="button" onClick={() => setPrintOnly(new Set())} className="text-sm font-bold text-red-600 hover:text-red-800" title="Desmarcar todos e voltar a imprimir a tabela inteira">
+                            × Desmarcar
+                        </button>
+                    )}
                 </div>
             </div>
 
@@ -1076,8 +1088,12 @@ export const DeliveriesTable: React.FC = () => {
                                     }
 
                                     return (
-                                        <tr key={contract.id} className="hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors print:hover:bg-white text-gray-800 dark:text-gray-300">
+                                        <tr key={contract.id} className={`hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors print:hover:bg-white text-gray-800 dark:text-gray-300 ${printOnly.has(contract.id) ? 'bg-amber-50 dark:bg-amber-900/20 print:bg-white' : ''} ${printOnly.size > 0 && !printOnly.has(contract.id) ? 'print:hidden' : ''}`}>
                                             <td className="p-2 align-top">
+                                                <label className="print-hidden flex items-center gap-1 px-2 text-xs font-bold text-amber-700 dark:text-amber-400 cursor-pointer select-none" title="Marque pra imprimir só os clientes marcados">
+                                                    <input type="checkbox" checked={printOnly.has(contract.id)} onChange={() => togglePrintOnly(contract.id)} className="w-4 h-4 accent-amber-600" />
+                                                    Imprimir este
+                                                </label>
                                                 <div 
                                                     className="font-bold px-2 py-1 text-base print:text-[16px] print:font-black editable-cell"
                                                     contentEditable
